@@ -7,8 +7,9 @@ signal hit_processed(target: Node, damage: DamageInfo, actual_amount: float)
 
 
 func _input(event: InputEvent) -> void:
-    _handle_attack_action(event, "attack_main", character.main_weapon)
-    _handle_attack_action(event, "attack_secondary", character.secondary_weapon)
+    if character.equipment_component:
+        _handle_attack_action(event, "attack_main", character.equipment_component.get_equipped(Equipment.Slot.RIGHT_HAND))
+        _handle_attack_action(event, "attack_secondary", character.equipment_component.get_equipped(Equipment.Slot.LEFT_HAND))
 
 
 func _handle_attack_action(event: InputEvent, action: String, weapon: Weapon) -> void:

@@ -1,0 +1,18 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://b0oqpgstbldge"]
+
+[ext_resource type="Animation" uid="uid://c7n78x4ycg0dq" path="res://assets/mx/characters/animations/movement/rifle/idle.res" id="1_rwlk4"]
+[ext_resource type="Animation" uid="uid://i4h5swud0kbc" path="res://assets/mx/characters/animations/movement/rifle/run.res" id="2_f3wqy"]
+[ext_resource type="Animation" uid="uid://ddjo33vswtxpl" path="res://assets/mx/characters/animations/movement/rifle/run_strafe_left.res" id="3_asn4f"]
+[ext_resource type="Animation" uid="uid://cssb1aamfgduj" path="res://assets/mx/characters/animations/movement/rifle/run_strafe_right.res" id="4_ppu2d"]
+[ext_resource type="Animation" uid="uid://da1ab5u0ydukb" path="res://assets/mx/characters/animations/movement/rifle/walk.res" id="5_37x55"]
+[ext_resource type="Animation" uid="uid://cqw3kssw8i2uo" path="res://assets/mx/characters/animations/movement/rifle/walk_backward.res" id="6_65pas"]
+
+[resource]
+_data = {
+&"idle": ExtResource("1_rwlk4"),
+&"run": ExtResource("2_f3wqy"),
+&"run_strafe_left": ExtResource("3_asn4f"),
+&"run_strafe_right": ExtResource("4_ppu2d"),
+&"walk": ExtResource("5_37x55"),
+&"walk_backward": ExtResource("6_65pas")
+}

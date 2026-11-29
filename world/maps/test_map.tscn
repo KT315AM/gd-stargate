@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ch38rq88k53lg" path="res://actors/characters/hiro/hiro.tscn" id="1_a4i74"]
 [ext_resource type="PackedScene" uid="uid://d26nkce3sf1uy" path="res://world/cameras/top_down_camera.tscn" id="2_e4y4c"]
+[ext_resource type="PackedScene" uid="uid://dangrgr0v8cyv" path="res://actors/weapons/ak47/ak47.tscn" id="2_xrl57"]
 [ext_resource type="PackedScene" uid="uid://5r5w8wfwxq7l" path="res://world/blocking/wall.tscn" id="3_e4y4c"]
 [ext_resource type="PackedScene" uid="uid://ba4tigpsnm7nx" path="res://actors/characters/dummy/dummy.tscn" id="4_hg5jy"]
 [ext_resource type="PackedScene" uid="uid://b7gv8nl6j5ygc" path="res://actors/characters/skeleton_minion/skeleton_minion.tscn" id="5_usb5b"]
@@ -44,6 +45,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 shape = SubResource("BoxShape3D_xrl57")
 
 [node name="Hiro" parent="." unique_id=1293729221 instance=ExtResource("1_a4i74")]
+main_weapon_scene = ExtResource("2_xrl57")
 
 [node name="TopDownCamera" parent="." unique_id=1414056634 node_paths=PackedStringArray("target") instance=ExtResource("2_e4y4c")]
 target = NodePath("../Hiro")

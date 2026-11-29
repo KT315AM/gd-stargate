@@ -11,7 +11,7 @@ extends Resource
 
 @export_group("Animation Names")
 @export var idle_animation: StringName = &"idle"
-@export var walk_forward_animation: StringName = &"walk_forward"
+@export var walk_forward_animation: StringName = &"walk"
 @export var run_forward_animation: StringName = &"run"
 @export var walk_backward_animation: StringName = &"walk_backward"
 @export var strafe_left_animation: StringName = &"run_strafe_left"

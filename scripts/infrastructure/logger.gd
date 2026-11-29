@@ -10,3 +10,11 @@ func _init(logger_name: String) -> void:
 
 func print(msg: String) -> void:
     print("[%s] %s" % [name, msg])
+
+
+func error(msg: String) -> void:
+    push_error("[%s] %s" % [name, msg])
+
+
+func warning(msg: String) -> void:
+    push_warning("[%s] %s" % [name, msg])

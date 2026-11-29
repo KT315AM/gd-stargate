@@ -69,7 +69,9 @@ func _process(delta: float) -> void:
 func _create_state_machine() -> void:
     _state_machine = AnimationNodeStateMachine.new()
     _state_machine.add_node(UNARMED_STATE, _unarmed_tree_root, Vector2(0, 0))
-    _state_machine.set_start_node(UNARMED_STATE)
+    var start_transition := AnimationNodeStateMachineTransition.new()
+    start_transition.advance_mode = AnimationNodeStateMachineTransition.ADVANCE_MODE_AUTO
+    _state_machine.add_transition(&"Start", UNARMED_STATE, start_transition)
 
     animation_tree.tree_root = _state_machine
     _state_machine_playback = animation_tree.get("parameters/playback")
@@ -104,9 +106,9 @@ func _on_equipment_changed(_slot: Equipment.Slot, _equipment: Equipment) -> void
 func _refresh_locomotion_profile() -> void:
     var weapon: Weapon
     if character.equipment_component:
-        weapon = character.equipment_component.get_equipped(Equipment.Slot.LEFT_HAND) as Weapon
+        weapon = character.equipment_component.get_equipped(Equipment.Slot.RIGHT_HAND) as Weapon
         if not weapon:
-            weapon = character.equipment_component.get_equipped(Equipment.Slot.RIGHT_HAND) as Weapon
+            weapon = character.equipment_component.get_equipped(Equipment.Slot.LEFT_HAND) as Weapon
 
     var profile: LocomotionAnimationProfile
     if weapon:
@@ -169,7 +171,7 @@ func _add_blend_point(
 ) -> void:
     var animation_node := AnimationNodeAnimation.new()
     animation_node.animation = StringName("%s/%s" % [profile.library_name, clip_name])
-    blend_space.add_blend_point(animation_node, position)
+    blend_space.add_blend_point(animation_node, position, -1, clip_name)
 
 
 func _add_transition(from_state: StringName, to_state: StringName) -> void:
