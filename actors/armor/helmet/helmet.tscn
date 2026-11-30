@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://db8quukhylny8"]
+
+[ext_resource type="Script" uid="uid://cfqtfep2rnbat" path="res://actors/armor/armor.gd" id="1_kiirj"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lkh4x"]
+frequency = 0.0359
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_oav3r"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_lkh4x")
+in_3d_space = true
+as_normal_map = true
+bump_strength = 3.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_m5vvt"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_lkh4x")
+in_3d_space = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vjcuy"]
+albedo_color = Color(0.67254645, 0.6796875, 0.63431835, 1)
+metallic = 1.0
+roughness_texture = SubResource("NoiseTexture2D_m5vvt")
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_oav3r")
+
+[sub_resource type="SphereMesh" id="SphereMesh_3ft85"]
+material = SubResource("StandardMaterial3D_vjcuy")
+radius = 0.2
+height = 0.2
+radial_segments = 8
+rings = 4
+is_hemisphere = true
+
+[node name="Helmet" type="Node3D" unique_id=1811539548]
+script = ExtResource("1_kiirj")
+supported_slots = Array[int]([20])
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1038973243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("SphereMesh_3ft85")

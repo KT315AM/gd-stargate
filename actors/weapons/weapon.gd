@@ -65,7 +65,7 @@ var can_attack: bool:
 func _init() -> void:
     armable = true
     attachable = true
-    _supported_slots = [Slot.RIGHT_HAND, Slot.LEFT_HAND]
+    supported_slots = [Slot.RIGHT_HAND, Slot.LEFT_HAND]
 
 
 func _ready() -> void:

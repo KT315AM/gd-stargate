@@ -19,8 +19,16 @@ var _equipment_registry: Dictionary[Equipment.Slot, Equipment] = {
 }
 
 
+func is_equipped(slot: Equipment.Slot) -> bool:
+    return _equipment_registry.has(slot)
+
+
 func get_equipped(slot: Equipment.Slot) -> Equipment:
     return _equipment_registry.get(slot)
+
+
+func get_all_equipped() -> Array[Equipment]:
+    return _equipment_registry.values().filter(func(eq): return eq != null)
 
 
 func can_equip(equipment: Equipment, slot: Equipment.Slot = Equipment.Slot.NONE) -> bool:
@@ -52,6 +60,33 @@ func equip(equipment: Equipment, slot: Equipment.Slot = Equipment.Slot.NONE) -> 
 
     equipment_changed.emit(slot, equipment)
     return true
+
+
+func equip_from_scene(equipment_scene: PackedScene, slot: Equipment.Slot = Equipment.Slot.NONE) -> bool:
+    if not equipment_scene:
+        return false
+    
+    var equipment = equipment_scene.instantiate() as Equipment
+    if not equipment:
+        return false
+    
+    return equip(equipment, slot)
+
+
+func equip_set(equipment_set: Array[Equipment]) -> void:
+    if not equipment_set or equipment_set.is_empty():
+        return
+    
+    for equipment in equipment_set:
+        equip(equipment)
+
+
+func equip_set_from_scenes(equipment_set: Array[PackedScene]) -> void:
+    if not equipment_set or equipment_set.is_empty():
+        return
+    
+    for equipment_scene in equipment_set:
+        equip_from_scene(equipment_scene)
 
 
 func unequip(equipment: Equipment) -> bool:

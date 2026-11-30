@@ -25,18 +25,21 @@ enum Type
 
 
 ## Can be armed/unarmed when equipped
-var armable := false
+@export var armable := false
 
 ## Can be attached to rig
-var attachable := false
+@export var attachable := false
+
+## Possible equippable slots
+@export var supported_slots: Array[Slot] = []
+
 
 var character: Character
 var current_slot: Slot
-var _supported_slots: Array[Slot] = []
 
 
 var default_slot: Slot:
-    get: return _supported_slots[0] if not _supported_slots.is_empty() else Slot.NONE
+    get: return supported_slots[0] if not supported_slots.is_empty() else Slot.NONE
 
 var current_rig_slot: StringName:
     get: return get_parent().name if is_inside_tree() else &""
@@ -49,7 +52,7 @@ var equipped: bool:
 
 
 func is_slot_supported(slot: Slot):
-    return _supported_slots.has(slot)
+    return supported_slots.has(slot)
 
 
 func can_be_equipped(slot: Slot = Slot.NONE):

@@ -5,9 +5,8 @@ extends CharacterBody3D
 
 var _logger := GameLogger.new("Character")
 
-# FIX: Temporary export weapons for debug purpose
-@export var main_weapon_scene: PackedScene
-@export var secondary_weapon_scene: PackedScene
+
+@export var info: CharacterInfo
 
 # Basic nodes
 @onready var collider: CollisionShape3D = get_node_or_null(^"Collider")
@@ -40,16 +39,5 @@ var equipment_component: EquipmentComponent:
 func _ready() -> void:
     _logger.name = name
 
-    # FIX: Temporary workaround unless Equipment system implementation
-    if equipment_component:
-        if main_weapon_scene:
-            var main_weapon = main_weapon_scene.instantiate() as Weapon
-            if main_weapon:
-                equipment_component.equip(main_weapon)
-                main_weapon.arm()
-
-        if secondary_weapon_scene:
-            var secondary_weapon = secondary_weapon_scene.instantiate() as Weapon
-            if secondary_weapon:
-                equipment_component.equip(secondary_weapon, Equipment.Slot.LEFT_HAND)
-                secondary_weapon.arm()
+    if equipment_component and info:
+        equipment_component.equip_set_from_scenes(info.equipment_set)
