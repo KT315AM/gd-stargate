@@ -25,14 +25,9 @@ var head_share: float = 0.25
 @export_range(0.0, 1.0, 0.01)
 var neck_share: float = 0.35
 
-
-const SPINE_BONE_NAMES: Array[StringName] = [
-    &"mixamorig1_Spine",
-    &"mixamorig1_Spine1",
-    &"mixamorig1_Spine2"
-]
-const NECK_BONE_NAME: StringName = &"mixamorig1_Neck"
-const HEAD_BONE_NAME: StringName = &"mixamorig1_Head"
+@export var head_bone_name: StringName = &"Head"
+@export var neck_bone_name: StringName = &"Neck"
+@export var spine_bone_names: Array[StringName] = [&"Spine", &"Spine1", &"Spine2"]
 
 
 var _aim_target: Vector3
@@ -76,21 +71,21 @@ func _refresh_bone_indices() -> void:
     if not skeleton:
         return
 
-    for bone_name in SPINE_BONE_NAMES:
+    for bone_name in spine_bone_names:
         var bone_index := skeleton.find_bone(bone_name)
         _spine_bone_indices.append(bone_index)
 
         if bone_index < 0:
             push_warning("UpperBodyAimModifier: Bone not found: %s" % bone_name)
 
-    _neck_bone_index = skeleton.find_bone(NECK_BONE_NAME)
-    _head_bone_index = skeleton.find_bone(HEAD_BONE_NAME)
+    _neck_bone_index = skeleton.find_bone(neck_bone_name)
+    _head_bone_index = skeleton.find_bone(head_bone_name)
 
     if _neck_bone_index < 0:
-        push_warning("UpperBodyAimModifier: Bone not found: %s" % NECK_BONE_NAME)
+        push_warning("UpperBodyAimModifier: Bone not found: %s" % neck_bone_name)
 
     if _head_bone_index < 0:
-        push_warning("UpperBodyAimModifier: Bone not found: %s" % HEAD_BONE_NAME)
+        push_warning("UpperBodyAimModifier: Bone not found: %s" % head_bone_name)
 
 
 func _process_modification_with_delta(delta: float) -> void:
@@ -98,7 +93,7 @@ func _process_modification_with_delta(delta: float) -> void:
     if not skeleton:
         return
 
-    if _spine_bone_indices.size() != SPINE_BONE_NAMES.size():
+    if _spine_bone_indices.size() != spine_bone_names.size():
         _refresh_bone_indices()
 
     var model := skeleton.get_parent_node_3d()
