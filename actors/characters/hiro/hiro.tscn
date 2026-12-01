@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://hp4jxyepujtt" path="res://actors/characters/components/combat_component.gd" id="11_combat"]
 [ext_resource type="Script" uid="uid://cev4t6d2chou2" path="res://actors/characters/components/strafe_movement_component.gd" id="12_3ft85"]
 [ext_resource type="Script" uid="uid://dxrdq8bmxpn6s" path="res://actors/characters/components/equipment_component.gd" id="13_equip"]
+[ext_resource type="Script" path="res://actors/characters/components/survey_component.gd" id="14_survey"]
 
 [sub_resource type="Resource" id="Resource_vqjtb"]
 script = ExtResource("2_3aoao")
@@ -262,6 +263,9 @@ metadata/_custom_type_script = "uid://dlel1piv7tka"
 
 [node name="EquipmentComponent" type="Node" parent="." unique_id=1290020200]
 script = ExtResource("13_equip")
+
+[node name="SurveyComponent" type="Area3D" parent="." unique_id=1290020201]
+script = ExtResource("14_survey")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1528214062]
 script = ExtResource("10_health")
