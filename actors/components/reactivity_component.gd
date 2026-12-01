@@ -20,13 +20,8 @@ var _interaction_total: int = 0
 
 
 func _ready() -> void:
-    var reactive_object := owner if owner else get_parent()
-    if not reactive_object:
-        return
-
-    reactive_object.add_to_group("reactive")
-    if reactive_object is CollisionObject3D:
-        (reactive_object as CollisionObject3D).collision_layer |= Constants.TRAIT_LAYER_REACTABLE
+    if owner:
+        owner.add_to_group("reactive")
 
 
 func start_reaction(initiator: Node) -> void:

@@ -30,7 +30,7 @@ func _enter_tree() -> void:
     character = owner as Character
     if not character:
         var ancestor := get_parent()
-        while ancestor and not ancestor is Character:
+        while ancestor and ancestor is not Character:
             ancestor = ancestor.get_parent()
         character = ancestor as Character
 
@@ -111,7 +111,12 @@ func _add_candidate(node: Node) -> void:
 
     var target_id := reactive_object.get_instance_id()
     _overlap_targets[collider_id] = target_id
-    _candidates[target_id] = reactive_object
+
+    if not _candidates.has(target_id):
+        _candidates[target_id] = reactive_object
+        var reactivity := _get_reactivity_component(reactive_object)
+        if reactivity and character:
+            reactivity.start_reaction(character)
 
 
 func _remove_candidate(node: Node) -> void:
@@ -126,7 +131,21 @@ func _remove_candidate(node: Node) -> void:
         if overlapping_target_id == target_id:
             return
 
+    var reactive_object: Node3D = _candidates.get(target_id)
     _candidates.erase(target_id)
+
+    if is_instance_valid(reactive_object):
+        var reactivity := _get_reactivity_component(reactive_object)
+        if reactivity and character:
+            reactivity.stop_reaction(character)
+
+
+func _get_reactivity_component(reactive_object: Node3D) -> ReactivityComponent:
+    for child in reactive_object.get_children():
+        if child is ReactivityComponent:
+            return child as ReactivityComponent
+
+    return null
 
 
 func _find_reactive_object(node: Node) -> Node3D:
