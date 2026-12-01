@@ -25,8 +25,15 @@ func _ready() -> void:
         return
 
     reactive_object.add_to_group("reactive")
-    if reactive_object is CollisionObject3D:
-        (reactive_object as CollisionObject3D).collision_layer |= Constants.TRAIT_LAYER_REACTABLE
+    _set_reactable_layers(reactive_object)
+
+
+func _set_reactable_layers(node: Node) -> void:
+    if node is CollisionObject3D:
+        (node as CollisionObject3D).collision_layer |= Constants.TRAIT_LAYER_REACTABLE
+
+    for child in node.get_children():
+        _set_reactable_layers(child)
 
 
 func start_reaction(initiator: Node) -> void:
