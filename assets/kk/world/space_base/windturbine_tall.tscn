@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://qqq85e268e03"]
+
+[ext_resource type="Script" uid="uid://n70dn1uas7ss" path="res://assets/kk/world/space_base/windturbine_tall.gd" id="1_5i1ws"]
+[ext_resource type="PackedScene" uid="uid://dg2nihsihtt0x" path="res://assets/kk/world/space_base/windturbine_tall.gltf" id="1_xeqau"]
+[ext_resource type="Script" uid="uid://blrdlv03yr3fy" path="res://actors/components/reactivity_component.gd" id="3_jgdly"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5i1ws"]
+size = Vector3(0.31640625, 2.4190674, 0.3232422)
+
+[node name="WindturbineTall" type="StaticBody3D" unique_id=1708075362]
+script = ExtResource("1_5i1ws")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1481685815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2095337, 0)
+shape = SubResource("BoxShape3D_5i1ws")
+
+[node name="windturbine_tall2" parent="." unique_id=365380872 instance=ExtResource("1_xeqau")]
+
+[node name="ReactivityComponent" type="Node" parent="." unique_id=215500153]
+script = ExtResource("3_jgdly")
+metadata/_custom_type_script = "uid://blrdlv03yr3fy"
+
+[connection signal="reaction_started" from="ReactivityComponent" to="." method="_on_reaction_started"]
+[connection signal="reaction_stopped" from="ReactivityComponent" to="." method="_on_reaction_stopped"]
+
+[editable path="windturbine_tall2"]

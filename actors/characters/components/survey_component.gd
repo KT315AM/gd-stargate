@@ -7,7 +7,7 @@ signal target_changed(previous_target: Node3D, current_target: Node3D)
 
 @export_group("Survey")
 @export_range(0.1, 1000.0, 0.1)
-var survey_range: float = 25.0
+var survey_range: float = 3.0
 
 @export_range(0.0, 360.0, 1.0)
 var survey_angle: float = 120.0
@@ -54,7 +54,8 @@ func _process(delta: float) -> void:
 func _get_or_create_survey_area() -> Area3D:
     for child in get_children():
         if child is Area3D:
-            return child as Area3D
+            child.reparent.call_deferred(character, false)
+            return child
 
     var survey_area := Area3D.new()
     survey_area.name = "SurveyArea"
@@ -74,7 +75,7 @@ func _get_or_create_survey_area() -> Area3D:
     collision_shape.shape = sphere
     survey_area.add_child(collision_shape)
 
-    add_child(survey_area)
+    character.add_child.call_deferred(survey_area)
     return survey_area
 
 
