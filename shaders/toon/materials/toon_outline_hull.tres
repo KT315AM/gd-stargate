@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/toon/toon_outline.gdshader" id="1_outline"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_outline")
+shader_parameter/outline_color = Color(0.04, 0.04, 0.07, 1)
+shader_parameter/screen_space_width = true
+shader_parameter/width_px = 2.5
+shader_parameter/width_world = 0.02

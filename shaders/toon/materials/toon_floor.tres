@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/toon/toon.gdshader" id="1_toon"]
+
+[resource]
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.80, 0.68, 0.48, 1)
+shader_parameter/bands = 3
+shader_parameter/band_smoothness = 0.04
