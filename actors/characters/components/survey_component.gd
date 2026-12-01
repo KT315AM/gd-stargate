@@ -23,6 +23,7 @@ var target: Node3D:
 var _target: Node3D
 var _survey_timer: float = 0.0
 var _candidates: Dictionary[int, Node3D] = {}
+var _overlap_targets: Dictionary[int, int] = {}
 
 
 func _enter_tree() -> void:
@@ -104,15 +105,28 @@ func _add_candidate(node: Node) -> void:
     if not reactive_object or reactive_object == character:
         return
 
-    _candidates[reactive_object.get_instance_id()] = reactive_object
+    var collider_id := node.get_instance_id()
+    if _overlap_targets.has(collider_id):
+        return
+
+    var target_id := reactive_object.get_instance_id()
+    _overlap_targets[collider_id] = target_id
+    _candidates[target_id] = reactive_object
 
 
 func _remove_candidate(node: Node) -> void:
-    var reactive_object := _find_reactive_object(node)
-    if not reactive_object:
+    var collider_id := node.get_instance_id()
+    if not _overlap_targets.has(collider_id):
         return
 
-    _candidates.erase(reactive_object.get_instance_id())
+    var target_id: int = _overlap_targets[collider_id]
+    _overlap_targets.erase(collider_id)
+
+    for overlapping_target_id in _overlap_targets.values():
+        if overlapping_target_id == target_id:
+            return
+
+    _candidates.erase(target_id)
 
 
 func _find_reactive_object(node: Node) -> Node3D:
