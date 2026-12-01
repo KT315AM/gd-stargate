@@ -264,7 +264,7 @@ metadata/_custom_type_script = "uid://dlel1piv7tka"
 [node name="EquipmentComponent" type="Node" parent="." unique_id=1290020200]
 script = ExtResource("13_equip")
 
-[node name="SurveyComponent" type="Area3D" parent="." unique_id=1290020201]
+[node name="SurveyComponent" type="Node" parent="." unique_id=1290020201]
 script = ExtResource("14_survey")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1528214062]

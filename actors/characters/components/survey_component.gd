@@ -1,5 +1,5 @@
 class_name SurveyComponent
-extends Area3D
+extends CharacterComponent
 ## Tracks nearby reactive objects and selects the nearest visible target.
 
 signal target_changed(previous_target: Node3D, current_target: Node3D)
@@ -16,45 +16,27 @@ var survey_angle: float = 120.0
 var survey_interval: float = 0.2
 
 
-var character: Character
 var target: Node3D:
     get: return _target
 
+var _survey_area: Area3D
 var _target: Node3D
 var _survey_timer: float = 0.0
 var _candidates: Dictionary[int, Node3D] = {}
 var _overlap_targets: Dictionary[int, int] = {}
 
 
-func _enter_tree() -> void:
-    character = owner as Character
-    if not character:
-        var ancestor := get_parent()
-        while ancestor and ancestor is not Character:
-            ancestor = ancestor.get_parent()
-        character = ancestor as Character
-
-
 func _ready() -> void:
-    monitorable = false
-    monitoring = true
-    collision_layer = 0
-    collision_mask = (
-        Constants.TRAIT_LAYER_REACTABLE |
-        Constants.TRAIT_LAYER_ACTIVATABLE |
-        Constants.TRAIT_LAYER_INTERACTABLE
-    )
+    _survey_area = _get_or_create_survey_area()
 
-    _configure_collision_shape()
+    _survey_area.area_entered.connect(_on_area_entered)
+    _survey_area.area_exited.connect(_on_area_exited)
+    _survey_area.body_entered.connect(_on_body_entered)
+    _survey_area.body_exited.connect(_on_body_exited)
 
-    area_entered.connect(_on_area_entered)
-    area_exited.connect(_on_area_exited)
-    body_entered.connect(_on_body_entered)
-    body_exited.connect(_on_body_exited)
-
-    for area in get_overlapping_areas():
+    for area in _survey_area.get_overlapping_areas():
         _add_candidate(area)
-    for body in get_overlapping_bodies():
+    for body in _survey_area.get_overlapping_bodies():
         _add_candidate(body)
 
     _update_target()
@@ -69,19 +51,31 @@ func _process(delta: float) -> void:
     _update_target()
 
 
-func _configure_collision_shape() -> void:
-    var collision_shape := get_node_or_null(^"CollisionShape3D") as CollisionShape3D
-    if not collision_shape:
-        collision_shape = CollisionShape3D.new()
-        collision_shape.name = "CollisionShape3D"
-        add_child(collision_shape)
+func _get_or_create_survey_area() -> Area3D:
+    for child in get_children():
+        if child is Area3D:
+            return child as Area3D
 
-    var sphere := collision_shape.shape as SphereShape3D
-    if not sphere:
-        sphere = SphereShape3D.new()
-        collision_shape.shape = sphere
+    var survey_area := Area3D.new()
+    survey_area.name = "SurveyArea"
+    survey_area.monitorable = false
+    survey_area.monitoring = true
+    survey_area.collision_layer = 0
+    survey_area.collision_mask = (
+        Constants.TRAIT_LAYER_REACTABLE |
+        Constants.TRAIT_LAYER_ACTIVATABLE |
+        Constants.TRAIT_LAYER_INTERACTABLE
+    )
 
+    var collision_shape := CollisionShape3D.new()
+    collision_shape.name = "CollisionShape3D"
+    var sphere := SphereShape3D.new()
     sphere.radius = survey_range
+    collision_shape.shape = sphere
+    survey_area.add_child(collision_shape)
+
+    add_child(survey_area)
+    return survey_area
 
 
 func _on_area_entered(area: Area3D) -> void:
