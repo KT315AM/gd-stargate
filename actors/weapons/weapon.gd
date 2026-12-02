@@ -23,6 +23,12 @@ signal state_changed(previous_state: State, new_state: State)
 
 @export_group("Weapon Settings")
 
+## Display name shown in the HUD. Falls back to the node name when empty.
+@export var display_name: String = ""
+
+## HUD icon for this weapon.
+@export var icon: Texture2D
+
 ## Damage per hit
 @export var damage: float = 10.0
 

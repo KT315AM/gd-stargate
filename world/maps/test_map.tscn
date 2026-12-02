@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ba4tigpsnm7nx" path="res://actors/characters/dummy/dummy.tscn" id="4_hg5jy"]
 [ext_resource type="PackedScene" uid="uid://b7gv8nl6j5ygc" path="res://actors/characters/skeleton_minion/skeleton_minion.tscn" id="5_usb5b"]
 [ext_resource type="PackedScene" uid="uid://n1b6n1nwuw84" path="res://actors/characters/barb/barb.tscn" id="5_xrl57"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="6_hud"]
 
 [sub_resource type="Environment" id="Environment_hg5jy"]
 
@@ -97,6 +98,9 @@ vision_range = 2.0
 
 [node name="Barb" parent="." unique_id=138661955 instance=ExtResource("5_xrl57")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.682299, 0, 2.8263094)
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
+player_path = NodePath("../Barb")
 
 [editable path="SkeletonMinion"]
 [editable path="SkeletonMinion/Model"]
