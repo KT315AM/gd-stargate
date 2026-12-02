@@ -3,7 +3,7 @@ extends CharacterComponent
 ## Handles interaction input for the character's current survey target.
 
 
-@onready var _survey_component: SurveyComponent = character.get_node_or_null("%SurveyComponent")
+@onready var _survey_component: SurveyComponent = character.get_node_or_null(^"%SurveyComponent")
 var _interaction_target: ReactivityComponent
 
 
