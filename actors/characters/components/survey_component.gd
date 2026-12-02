@@ -16,6 +16,10 @@ var survey_angle: float = 120.0
 var survey_interval: float = 0.2
 
 
+@export_group("Debug")
+@export var debug := false
+
+
 var target: Node3D:
     get: return _target
 
@@ -24,6 +28,7 @@ var _target: Node3D
 var _survey_timer: float = 0.0
 var _candidates: Dictionary[int, Node3D] = {}
 var _overlap_targets: Dictionary[int, int] = {}
+var _debug_mesh_instance: MeshInstance3D
 
 
 func _ready() -> void:
@@ -49,6 +54,14 @@ func _process(delta: float) -> void:
 
     _survey_timer = fmod(_survey_timer, maxf(survey_interval, 0.001))
     _update_target()
+
+
+func _physics_process(_delta: float) -> void:
+    if debug:
+        _draw_debug_visualization()
+    elif is_instance_valid(_debug_mesh_instance):
+        _debug_mesh_instance.queue_free()
+        _debug_mesh_instance = null
 
 
 func _get_or_create_survey_area() -> Area3D:
@@ -136,11 +149,7 @@ func _remove_candidate(node: Node) -> void:
 
 
 func _get_reactivity_component(reactive_object: Node3D) -> ReactivityComponent:
-    for child in reactive_object.get_children():
-        if child is ReactivityComponent:
-            return child as ReactivityComponent
-
-    return null
+    return reactive_object.get_node_or_null(^"%ReactivityComponent") as ReactivityComponent
 
 
 func _find_reactive_object(node: Node) -> Node3D:
@@ -209,3 +218,90 @@ func _set_target(new_target: Node3D) -> void:
     var previous_target := _target
     _target = new_target
     target_changed.emit(previous_target, _target)
+
+
+func _draw_debug_visualization() -> void:
+    if not is_instance_valid(_debug_mesh_instance):
+        _create_debug_mesh_instance()
+
+    var immediate_mesh := _debug_mesh_instance.mesh as ImmediateMesh
+    immediate_mesh.clear_surfaces()
+    immediate_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
+
+    var collision_shape := _survey_area.get_node_or_null(^"CollisionShape3D") as CollisionShape3D
+    if collision_shape and collision_shape.shape is SphereShape3D:
+        var sphere := collision_shape.shape as SphereShape3D
+        var center := character.to_local(collision_shape.global_position)
+        var scale := collision_shape.global_basis.get_scale()
+        var radius := sphere.radius * maxf(scale.x, maxf(scale.y, scale.z))
+        _draw_debug_sphere(immediate_mesh, center, radius)
+
+    if is_instance_valid(_target) and _target.is_inside_tree():
+        var target_position := character.to_local(_target.global_position)
+        var origin := Vector3.ZERO
+        _add_debug_line(immediate_mesh, origin, target_position, Color.YELLOW)
+
+        var marker_size := 0.15
+        _add_debug_line(
+            immediate_mesh,
+            target_position - Vector3.RIGHT * marker_size,
+            target_position + Vector3.RIGHT * marker_size,
+            Color.YELLOW
+        )
+        _add_debug_line(
+            immediate_mesh,
+            target_position - Vector3.FORWARD * marker_size,
+            target_position + Vector3.FORWARD * marker_size,
+            Color.YELLOW
+        )
+        _add_debug_line(
+            immediate_mesh,
+            target_position - Vector3.UP * marker_size,
+            target_position + Vector3.UP * marker_size,
+            Color.YELLOW
+        )
+
+    immediate_mesh.surface_end()
+
+
+func _create_debug_mesh_instance() -> void:
+    _debug_mesh_instance = MeshInstance3D.new()
+    _debug_mesh_instance.name = "SurveyDebugMesh"
+    _debug_mesh_instance.mesh = ImmediateMesh.new()
+
+    var material := StandardMaterial3D.new()
+    material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    material.vertex_color_use_as_albedo = true
+    material.no_depth_test = true
+    _debug_mesh_instance.material_override = material
+
+    character.add_child(_debug_mesh_instance)
+
+
+func _draw_debug_sphere(mesh: ImmediateMesh, center: Vector3, radius: float) -> void:
+    var segments := 48
+    for plane in 3:
+        for i in segments:
+            var angle_start := TAU * float(i) / float(segments)
+            var angle_end := TAU * float(i + 1) / float(segments)
+            var point_start: Vector3
+            var point_end: Vector3
+
+            match plane:
+                0:
+                    point_start = center + Vector3(cos(angle_start), 0.0, sin(angle_start)) * radius
+                    point_end = center + Vector3(cos(angle_end), 0.0, sin(angle_end)) * radius
+                1:
+                    point_start = center + Vector3(cos(angle_start), sin(angle_start), 0.0) * radius
+                    point_end = center + Vector3(cos(angle_end), sin(angle_end), 0.0) * radius
+                2:
+                    point_start = center + Vector3(0.0, cos(angle_start), sin(angle_start)) * radius
+                    point_end = center + Vector3(0.0, cos(angle_end), sin(angle_end)) * radius
+
+            _add_debug_line(mesh, point_start, point_end, Color.GREEN)
+
+
+func _add_debug_line(mesh: ImmediateMesh, start: Vector3, end: Vector3, color: Color) -> void:
+    mesh.surface_set_color(color)
+    mesh.surface_add_vertex(start)
+    mesh.surface_add_vertex(end)
