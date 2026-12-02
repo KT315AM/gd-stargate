@@ -6,5 +6,10 @@ extends Node
 var actor: Node
 
 
+func _init() -> void:
+    unique_name_in_owner = true
+
+
 func _enter_tree() -> void:
-    actor = owner if owner else get_parent()
+    if not actor:
+        actor = owner if owner else get_parent()

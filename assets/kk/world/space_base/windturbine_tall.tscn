@@ -20,6 +20,7 @@ shape = SubResource("BoxShape3D_5i1ws")
 script = ExtResource("3_jgdly")
 metadata/_custom_type_script = "uid://blrdlv03yr3fy"
 
+[connection signal="interaction_started" from="ReactivityComponent" to="." method="_on_interaction_started"]
 [connection signal="reaction_started" from="ReactivityComponent" to="." method="_on_reaction_started"]
 [connection signal="reaction_stopped" from="ReactivityComponent" to="." method="_on_reaction_stopped"]
 

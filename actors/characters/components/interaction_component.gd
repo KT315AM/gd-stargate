@@ -3,15 +3,8 @@ extends CharacterComponent
 ## Handles interaction input for the character's current survey target.
 
 
-var _survey_component: SurveyComponent
+@onready var _survey_component: SurveyComponent = character.get_node_or_null("%SurveyComponent")
 var _interaction_target: ReactivityComponent
-
-
-func _ready() -> void:
-    for child in character.get_children():
-        if child is SurveyComponent:
-            _survey_component = child
-            break
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -51,11 +44,7 @@ func _stop_interaction() -> void:
 
 
 func _get_reactivity_component(target: Node3D) -> ReactivityComponent:
-    for child in target.get_children():
-        if child is ReactivityComponent:
-            return child as ReactivityComponent
-
-    return null
+    return target.get_node_or_null(^"%ReactivityComponent") as ReactivityComponent
 
 
 func _exit_tree() -> void:
