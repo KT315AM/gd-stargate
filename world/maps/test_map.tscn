@@ -80,6 +80,12 @@ transform = Transform3D(0, 1.9999999, -8.742276e-08, 0, -8.742278e-08, -1.999999
 [node name="WindturbineTall" parent="Env/Rx" unique_id=547070387 instance=ExtResource("3_xrl57")]
 transform = Transform3D(0.20457055, 0, 0.9788518, 0, 1, 0, -0.9788518, 0, 0.20457055, -10.299737, 0, -2.3963618)
 
+[node name="WindturbineTall2" parent="Env/Rx" unique_id=1708075362 instance=ExtResource("3_xrl57")]
+transform = Transform3D(-0.4579938, 0, 0.88895535, 0, 1, 0, -0.88895535, 0, -0.4579938, -10.19285, 0, -0.046807498)
+
+[node name="WindturbineTall3" parent="Env/Rx" unique_id=1573811586 instance=ExtResource("3_xrl57")]
+transform = Transform3D(-0.045375325, 0, 0.99897003, 0, 1, 0, -0.99897003, 0, -0.045375325, -10.964557, 0, -1.2053406)
+
 [node name="Dummy" parent="." unique_id=1095750906 instance=ExtResource("4_hg5jy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4039135, 0, -5.9921713)
 

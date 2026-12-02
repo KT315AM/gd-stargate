@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://n70dn1uas7ss" path="res://assets/kk/world/space_base/windturbine_tall.gd" id="1_5i1ws"]
 [ext_resource type="PackedScene" uid="uid://dg2nihsihtt0x" path="res://assets/kk/world/space_base/windturbine_tall.gltf" id="1_xeqau"]
 [ext_resource type="Script" uid="uid://blrdlv03yr3fy" path="res://actors/components/reactivity_component.gd" id="3_jgdly"]
+[ext_resource type="Script" uid="uid://b4fq0i4d0818h" path="res://world/labels/world_label.gd" id="4_jgdly"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5i1ws"]
 size = Vector3(0.31640625, 2.4190674, 0.3232422)
@@ -19,6 +20,13 @@ shape = SubResource("BoxShape3D_5i1ws")
 [node name="ReactivityComponent" type="Node" parent="." unique_id=215500153]
 script = ExtResource("3_jgdly")
 metadata/_custom_type_script = "uid://blrdlv03yr3fy"
+
+[node name="PromptLabel" type="Label3D" parent="." unique_id=1555651788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+visible = false
+text = "[E] Interact"
+script = ExtResource("4_jgdly")
+metadata/_custom_type_script = "uid://b4fq0i4d0818h"
 
 [connection signal="interaction_started" from="ReactivityComponent" to="." method="_on_interaction_started"]
 [connection signal="reaction_started" from="ReactivityComponent" to="." method="_on_reaction_started"]

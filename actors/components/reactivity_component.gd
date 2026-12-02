@@ -15,6 +15,7 @@ var active_state_name: StringName = &""
 
 var _reaction_total: int = 0
 var _interaction_total: int = 0
+var _prompt_label: WorldLabel
 
 
 func _ready() -> void:
@@ -23,6 +24,8 @@ func _ready() -> void:
 
     actor.add_to_group("reactive")
     _set_reactable_layers(actor)
+
+    _prompt_label = actor.get_node_or_null(^"PromptLabel")
 
 
 func _set_reactable_layers(node: Node) -> void:
@@ -97,3 +100,13 @@ func deactivate(initiator: Node) -> bool:
     active_state_name = &""
     activation_changed.emit(initiator, false, active_state, active_state_name)
     return true
+
+
+func show_prompt() -> void:
+    if _prompt_label:
+        _prompt_label.show()
+
+
+func hide_prompt() -> void:
+    if _prompt_label:
+        _prompt_label.hide()

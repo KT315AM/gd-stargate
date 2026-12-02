@@ -217,10 +217,25 @@ func _set_target(new_target: Node3D) -> void:
 
     var previous_target := _target
     _target = new_target
+
+    if previous_target:
+        var rx_comp := _get_reactivity_component(previous_target)
+        if rx_comp:
+            rx_comp.hide_prompt()
+    
+    if new_target:
+        var rx_comp := _get_reactivity_component(new_target)
+        if rx_comp:
+            rx_comp.show_prompt()
+
     target_changed.emit(previous_target, _target)
 
 
 func _draw_debug_visualization() -> void:
+    # skip first frame because of add_child.call_deferred()
+    if not _survey_area.is_inside_tree():
+        return
+    
     if not is_instance_valid(_debug_mesh_instance):
         _create_debug_mesh_instance()
 

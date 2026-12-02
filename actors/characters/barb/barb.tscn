@@ -189,6 +189,7 @@ script = ExtResource("12_tde3c")
 
 [node name="SurveyComponent" type="Node" parent="." unique_id=969150347]
 script = ExtResource("15_ctsgn")
+debug = true
 metadata/_custom_type_script = "uid://vyt0xuoym5ns"
 
 [node name="InteractionComponent" type="Node" parent="." unique_id=2009190025]

@@ -6,6 +6,6 @@ extends Label3D
 func _init() -> void:
     pixel_size = 0.001
     font_size = 18
-    outline_size = 6
+    outline_size = 9
     billboard = BaseMaterial3D.BILLBOARD_ENABLED
     fixed_size = true
