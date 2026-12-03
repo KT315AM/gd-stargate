@@ -18,6 +18,7 @@ config/icon="uid://dkw45g0fah2nu"
 [autoload]
 
 DebugDraw="*uid://ct6w8cwrllc7n"
+ItemDatabase="*res://data/items/item_database.tres"
 
 [display]
 
