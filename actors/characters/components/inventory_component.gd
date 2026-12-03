@@ -37,7 +37,7 @@ func get_item_count(item_id: int) -> int:
 
 
 func get_item(item_id: int) -> Item:
-	return DB.items.get_item(item_id) as Item
+	return ItemDatabase.get_item(item_id)
 
 
 func has_item(item_id: int, count: int = 1) -> bool:
@@ -50,7 +50,7 @@ func add_item(item_id: int, count: int = 1) -> int:
 	if count <= 0:
 		return 0
 
-	if not DB.items.has_item(item_id):
+	if not ItemDatabase.has_item(item_id):
 		push_warning("Cannot add unknown item ID %d to the inventory." % item_id)
 		return 0
 
