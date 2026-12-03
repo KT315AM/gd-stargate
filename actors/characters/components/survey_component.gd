@@ -243,13 +243,16 @@ func _draw_debug_visualization() -> void:
     immediate_mesh.clear_surfaces()
     immediate_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
 
+    var survey_radius := survey_range
     var collision_shape := _survey_area.get_node_or_null(^"CollisionShape3D") as CollisionShape3D
     if collision_shape and collision_shape.shape is SphereShape3D:
         var sphere := collision_shape.shape as SphereShape3D
         var center := character.to_local(collision_shape.global_position)
         var scale := collision_shape.global_basis.get_scale()
-        var radius := sphere.radius * maxf(scale.x, maxf(scale.y, scale.z))
-        _draw_debug_sphere(immediate_mesh, center, radius)
+        survey_radius = sphere.radius * maxf(absf(scale.x), maxf(absf(scale.y), absf(scale.z)))
+        _draw_debug_sphere(immediate_mesh, center, survey_radius)
+
+    _draw_debug_survey_angle(immediate_mesh, survey_radius)
 
     if is_instance_valid(_target) and _target.is_inside_tree():
         var target_position := character.to_local(_target.global_position)
@@ -320,3 +323,30 @@ func _add_debug_line(mesh: ImmediateMesh, start: Vector3, end: Vector3, color: C
     mesh.surface_set_color(color)
     mesh.surface_add_vertex(start)
     mesh.surface_add_vertex(end)
+
+
+
+func _draw_debug_survey_angle(mesh: ImmediateMesh, radius: float) -> void:
+    var forward := _get_forward_direction()
+    if forward.length_squared() < 0.0001:
+        return
+
+    var center := character.global_position + Vector3.UP * 0.05
+    var center_angle := atan2(forward.z, forward.x)
+    var half_angle := deg_to_rad(survey_angle * 0.5)
+    var start_angle := center_angle - half_angle
+    var end_angle := center_angle + half_angle
+    var segments := 32
+    var previous_point := center + Vector3(cos(start_angle), 0.0, sin(start_angle)) * radius
+
+    _add_debug_line(mesh, character.to_local(center), character.to_local(previous_point), Color.YELLOW)
+
+    for i in range(1, segments + 1):
+        var t := float(i) / float(segments)
+        var angle := lerpf(start_angle, end_angle, t)
+        var point := center + Vector3(cos(angle), 0.0, sin(angle)) * radius
+        _add_debug_line(mesh, character.to_local(previous_point), character.to_local(point), Color.YELLOW)
+        previous_point = point
+
+    var origin := character.to_local(center)
+    _add_debug_line(mesh, origin, character.to_local(previous_point), Color.YELLOW)

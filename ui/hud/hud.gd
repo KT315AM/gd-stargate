@@ -6,13 +6,15 @@ extends CanvasLayer
 @export var player_path: NodePath
 
 
-@onready var health_bar: ProgressBar = $UI/HealthPanel/MarginContainer/VBoxContainer/HealthBar
-@onready var health_label: Label = $UI/HealthPanel/MarginContainer/VBoxContainer/HealthLabel
-@onready var weapon_panel: PanelContainer = $UI/WeaponPanel
-@onready var weapon_icon: TextureRect = $UI/WeaponPanel/MarginContainer/HBoxContainer/WeaponIcon
-@onready var weapon_icon_placeholder: Label = $UI/WeaponPanel/MarginContainer/HBoxContainer/WeaponIconPlaceholder
-@onready var weapon_name_label: Label = $UI/WeaponPanel/MarginContainer/HBoxContainer/WeaponInfo/WeaponName
-@onready var ammunition_label: Label = $UI/WeaponPanel/MarginContainer/HBoxContainer/WeaponInfo/AmmoLabel
+@onready var character_panel: Control = %CharacterPanel
+@onready var character_name_label: Label = %CharacterName
+@onready var health_bar: ProgressBar = %HealthBar
+@onready var health_label: Label = %HealthLabel
+@onready var weapon_panel: PanelContainer = %WeaponPanel
+@onready var weapon_icon: TextureRect = %WeaponIcon
+@onready var weapon_icon_placeholder: Label = %WeaponIconPlaceholder
+@onready var weapon_name_label: Label = %WeaponName
+@onready var ammunition_label: Label = %AmmoLabel
 
 
 var _player: PlayerCharacter
@@ -26,8 +28,11 @@ func _ready() -> void:
 
     if not _player:
         push_warning("HUD: PlayerCharacter was not found.")
+        character_panel.hide()
         weapon_panel.hide()
         return
+
+    character_name_label.text = str(_player.info.display_name) if _player.info else _player.name
 
     _health_component = _player.health_component
     _equipment_component = _player.equipment_component
@@ -39,6 +44,8 @@ func _ready() -> void:
     if _equipment_component:
         _equipment_component.equipment_changed.connect(_on_equipment_changed)
         _refresh_weapon()
+    else:
+        weapon_panel.hide()
 
 
 func _on_health_changed(current_health: float, max_health: float) -> void:
