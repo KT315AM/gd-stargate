@@ -1,5 +1,5 @@
 class_name Item
-extends Resource
+extends DatabaseItem
 ## Defines the static data of an item.
 
 
@@ -15,7 +15,6 @@ enum Type {
 
 
 @export_group("Identity")
-@export var id: int = -1
 @export var type: Type = Type.GENERIC
 
 @export_group("Description")
