@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://di4ieyhuc4ej7"]
 
-[ext_resource type="Script" path="res://ui/hud/hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://sf3cf2p427v6" path="res://ui/hud/hud.gd" id="1_hud"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_background"]
 bg_color = Color(0.08, 0.12, 0.15, 1)
@@ -10,13 +10,17 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_fill"]
-bg_color = Color(0.15, 0.78, 0.48, 1)
+bg_color = Color(0.25644985, 0.78039217, 0.1610027, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_weapon_panel"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
 bg_color = Color(0.035, 0.055, 0.075, 0.88)
 border_width_left = 1
 border_width_top = 1
@@ -27,15 +31,11 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
-content_margin_left = 12.0
-content_margin_top = 10.0
-content_margin_right = 12.0
-content_margin_bottom = 10.0
 
-[node name="HUD" type="CanvasLayer"]
+[node name="HUD" type="CanvasLayer" unique_id=1728144391]
 script = ExtResource("1_hud")
 
-[node name="UI" type="Control" parent="."]
+[node name="UI" type="Control" parent="." unique_id=1736058018]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -44,7 +44,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="CharacterPanel" type="Control" parent="UI"]
+[node name="CharacterPanel" type="Control" parent="UI" unique_id=2048956879]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 0
@@ -54,7 +54,7 @@ offset_right = 284.0
 offset_bottom = 92.0
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/CharacterPanel"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/CharacterPanel" unique_id=2073498460]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -63,23 +63,24 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 6
 
-[node name="CharacterName" type="Label" parent="UI/CharacterPanel/VBoxContainer"]
+[node name="CharacterName" type="Label" parent="UI/CharacterPanel/VBoxContainer" unique_id=1151753288]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.95, 0.97, 1)
 theme_override_font_sizes/font_size = 16
 text = "Character"
 
-[node name="HealthBar" type="ProgressBar" parent="UI/CharacterPanel/VBoxContainer"]
+[node name="HealthBar" type="ProgressBar" parent="UI/CharacterPanel/VBoxContainer" unique_id=1938116724]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 22)
 layout_mode = 2
 size_flags_horizontal = 3
-show_percentage = false
 theme_override_styles/background = SubResource("StyleBoxFlat_progress_background")
 theme_override_styles/fill = SubResource("StyleBoxFlat_progress_fill")
+value = 50.0
+show_percentage = false
 
-[node name="HealthLabel" type="Label" parent="UI/CharacterPanel/VBoxContainer/HealthBar"]
+[node name="HealthLabel" type="Label" parent="UI/CharacterPanel/VBoxContainer/HealthBar" unique_id=252861244]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -87,18 +88,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
 theme_override_font_sizes/font_size = 13
 text = "100 / 100"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="WeaponPanel" type="PanelContainer" parent="UI"]
+[node name="WeaponPanel" type="PanelContainer" parent="UI" unique_id=561211654]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -111,19 +111,19 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_weapon_panel")
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/WeaponPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="UI/WeaponPanel" unique_id=1035973200]
 layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/WeaponPanel/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/WeaponPanel/MarginContainer" unique_id=824455456]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="WeaponIcon" type="TextureRect" parent="UI/WeaponPanel/MarginContainer/HBoxContainer"]
+[node name="WeaponIcon" type="TextureRect" parent="UI/WeaponPanel/MarginContainer/HBoxContainer" unique_id=925120893]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
@@ -131,32 +131,31 @@ size_flags_vertical = 4
 expand_mode = 1
 stretch_mode = 5
 
-[node name="WeaponIconPlaceholder" type="Label" parent="UI/WeaponPanel/MarginContainer/HBoxContainer"]
+[node name="WeaponIconPlaceholder" type="Label" parent="UI/WeaponPanel/MarginContainer/HBoxContainer" unique_id=1328410126]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
-size_flags_vertical = 4
 theme_override_colors/font_color = Color(0.45, 0.7, 0.75, 1)
 theme_override_font_sizes/font_size = 14
 text = "WEAPON"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="WeaponInfo" type="VBoxContainer" parent="UI/WeaponPanel/MarginContainer/HBoxContainer"]
+[node name="WeaponInfo" type="VBoxContainer" parent="UI/WeaponPanel/MarginContainer/HBoxContainer" unique_id=2100388517]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-alignment = 1
 theme_override_constants/separation = 6
+alignment = 1
 
-[node name="WeaponName" type="Label" parent="UI/WeaponPanel/MarginContainer/HBoxContainer/WeaponInfo"]
+[node name="WeaponName" type="Label" parent="UI/WeaponPanel/MarginContainer/HBoxContainer/WeaponInfo" unique_id=1627280868]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.95, 0.97, 1)
 theme_override_font_sizes/font_size = 16
 text = "Weapon"
 
-[node name="AmmoLabel" type="Label" parent="UI/WeaponPanel/MarginContainer/HBoxContainer/WeaponInfo"]
+[node name="AmmoLabel" type="Label" parent="UI/WeaponPanel/MarginContainer/HBoxContainer/WeaponInfo" unique_id=1018776090]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.85, 0.9, 1)

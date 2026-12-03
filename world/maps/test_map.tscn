@@ -25,67 +25,75 @@ size = Vector3(40, 0.2, 40)
 
 [node name="TestMap" type="Node" unique_id=226714272 groups=["game_map"]]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=465641005]
+[node name="Environment" type="Node" parent="." unique_id=1679598116]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=465641005]
 environment = SubResource("Environment_hg5jy")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2129816226]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=2129816226]
 transform = Transform3D(0.8660254, 0.40957603, -0.28678823, 0, 0.57357645, 0.81915206, 0.5, -0.7094065, 0.49673176, 0, 10, 0)
 shadow_enabled = true
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1515672992]
+[node name="Level" type="Node" parent="." unique_id=1997329938]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="Level" unique_id=1515672992]
 navigation_mesh = SubResource("NavigationMesh_usb5b")
 
-[node name="Floor" type="StaticBody3D" parent="." unique_id=1595961076]
+[node name="Floor" type="StaticBody3D" parent="Level" unique_id=1595961076]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1577534513]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/Floor" unique_id=1577534513]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 mesh = SubResource("BoxMesh_usb5b")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=615883155]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/Floor" unique_id=615883155]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 shape = SubResource("BoxShape3D_xrl57")
+
+[node name="Walls" type="Node" parent="Level" unique_id=35267093]
+
+[node name="Wall" parent="Level/Walls" unique_id=325657451 instance=ExtResource("3_e4y4c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.475091)
+
+[node name="Wall2" parent="Level/Walls" unique_id=227685936 instance=ExtResource("3_e4y4c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6576371, 0, -7.475091)
+
+[node name="Wall3" parent="Level/Walls" unique_id=979387587 instance=ExtResource("3_e4y4c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.689495, 0, -7.475091)
+
+[node name="Wall4" parent="Level/Walls" unique_id=772115553 instance=ExtResource("3_e4y4c")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -5.796454, 0, -8.845985)
+
+[node name="Wall5" parent="Level/Walls" unique_id=1820822193 instance=ExtResource("3_e4y4c")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -3.9172206, 0, -10.725218)
+
+[node name="Wall6" parent="Level/Walls" unique_id=1803863716 instance=ExtResource("3_e4y4c")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -7.698214, 0, -6.944225)
+
+[node name="Wall7" parent="Level/Walls" unique_id=2056494569 instance=ExtResource("3_e4y4c")]
+transform = Transform3D(0, 0, 1.9999999, 0, 2, 0, -1.9999999, 0, 0, 13.553658, 0, -3.2315936)
+
+[node name="Wall8" parent="Level/Walls" unique_id=1586189465 instance=ExtResource("3_e4y4c")]
+transform = Transform3D(0, 1.9999999, -8.742276e-08, 0, -8.742278e-08, -1.9999999, -1.9999998, 0, 0, 21.599253, -2.6508913, -3.2315936)
+
+[node name="Rx" type="Node" parent="Level" unique_id=1816221947]
+
+[node name="WindturbineTall" parent="Level/Rx" unique_id=547070387 instance=ExtResource("3_xrl57")]
+transform = Transform3D(0.20457055, 0, 0.9788518, 0, 1, 0, -0.9788518, 0, 0.20457055, -10.299737, 0, -2.3963618)
+
+[node name="WindturbineTall2" parent="Level/Rx" unique_id=1708075362 instance=ExtResource("3_xrl57")]
+transform = Transform3D(-0.4579938, 0, 0.88895535, 0, 1, 0, -0.88895535, 0, -0.4579938, -10.19285, 0, -0.046807498)
+
+[node name="WindturbineTall3" parent="Level/Rx" unique_id=1573811586 instance=ExtResource("3_xrl57")]
+transform = Transform3D(-0.045375325, 0, 0.99897003, 0, 1, 0, -0.99897003, 0, -0.045375325, -10.964557, 0, -1.2053406)
+
+[node name="HUD" parent="." unique_id=446209958 instance=ExtResource("6_hud")]
+player_path = NodePath("../Barb")
 
 [node name="TopDownCamera" parent="." unique_id=1414056634 node_paths=PackedStringArray("target") instance=ExtResource("2_e4y4c")]
 target = NodePath("../Barb")
 
-[node name="Env" type="Node" parent="." unique_id=1997329938]
-
-[node name="Walls" type="Node" parent="Env" unique_id=35267093]
-
-[node name="Wall" parent="Env/Walls" unique_id=325657451 instance=ExtResource("3_e4y4c")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.475091)
-
-[node name="Wall2" parent="Env/Walls" unique_id=227685936 instance=ExtResource("3_e4y4c")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6576371, 0, -7.475091)
-
-[node name="Wall3" parent="Env/Walls" unique_id=979387587 instance=ExtResource("3_e4y4c")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.689495, 0, -7.475091)
-
-[node name="Wall4" parent="Env/Walls" unique_id=772115553 instance=ExtResource("3_e4y4c")]
-transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -5.796454, 0, -8.845985)
-
-[node name="Wall5" parent="Env/Walls" unique_id=1820822193 instance=ExtResource("3_e4y4c")]
-transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -3.9172206, 0, -10.725218)
-
-[node name="Wall6" parent="Env/Walls" unique_id=1803863716 instance=ExtResource("3_e4y4c")]
-transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -7.698214, 0, -6.944225)
-
-[node name="Wall7" parent="Env/Walls" unique_id=2056494569 instance=ExtResource("3_e4y4c")]
-transform = Transform3D(0, 0, 1.9999999, 0, 2, 0, -1.9999999, 0, 0, 13.553658, 0, -3.2315936)
-
-[node name="Wall8" parent="Env/Walls" unique_id=1586189465 instance=ExtResource("3_e4y4c")]
-transform = Transform3D(0, 1.9999999, -8.742276e-08, 0, -8.742278e-08, -1.9999999, -1.9999998, 0, 0, 21.599253, -2.6508913, -3.2315936)
-
-[node name="Rx" type="Node" parent="Env" unique_id=1816221947]
-
-[node name="WindturbineTall" parent="Env/Rx" unique_id=547070387 instance=ExtResource("3_xrl57")]
-transform = Transform3D(0.20457055, 0, 0.9788518, 0, 1, 0, -0.9788518, 0, 0.20457055, -10.299737, 0, -2.3963618)
-
-[node name="WindturbineTall2" parent="Env/Rx" unique_id=1708075362 instance=ExtResource("3_xrl57")]
-transform = Transform3D(-0.4579938, 0, 0.88895535, 0, 1, 0, -0.88895535, 0, -0.4579938, -10.19285, 0, -0.046807498)
-
-[node name="WindturbineTall3" parent="Env/Rx" unique_id=1573811586 instance=ExtResource("3_xrl57")]
-transform = Transform3D(-0.045375325, 0, 0.99897003, 0, 1, 0, -0.99897003, 0, -0.045375325, -10.964557, 0, -1.2053406)
+[node name="Barb" parent="." unique_id=138661955 instance=ExtResource("5_xrl57")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.682299, 0, 2.8263094)
 
 [node name="Dummy" parent="." unique_id=1095750906 instance=ExtResource("4_hg5jy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4039135, 0, -5.9921713)
@@ -95,12 +103,6 @@ transform = Transform3D(-0.26412776, 0, 0.9644877, 0, 1, 0, -0.9644877, 0, -0.26
 
 [node name="SenseComponent" parent="SkeletonMinion" index="3" unique_id=654286195]
 vision_range = 2.0
-
-[node name="Barb" parent="." unique_id=138661955 instance=ExtResource("5_xrl57")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.682299, 0, 2.8263094)
-
-[node name="HUD" parent="." instance=ExtResource("6_hud")]
-player_path = NodePath("../Barb")
 
 [editable path="SkeletonMinion"]
 [editable path="SkeletonMinion/Model"]

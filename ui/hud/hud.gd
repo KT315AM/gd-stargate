@@ -32,7 +32,7 @@ func _ready() -> void:
         weapon_panel.hide()
         return
 
-    character_name_label.text = str(_player.info.display_name) if _player.info else _player.name
+    character_name_label.text = _player.info.display_name if _player.info else _player.name
 
     _health_component = _player.health_component
     _equipment_component = _player.equipment_component
@@ -70,7 +70,7 @@ func _refresh_weapon() -> void:
     if not weapon:
         return
 
-    weapon_name_label.text = weapon.display_name if not weapon.display_name.is_empty() else weapon.name
+    weapon_name_label.text = weapon.display_name if weapon.display_name else weapon.name
     weapon_icon.texture = weapon.icon
     weapon_icon.visible = weapon.icon != null
     weapon_icon_placeholder.visible = weapon.icon == null
