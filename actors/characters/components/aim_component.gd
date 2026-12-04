@@ -11,8 +11,9 @@ var max_aim_distance: float = 100.0
 
 
 func _ready() -> void:
-    if not upper_body_aim_modifier:
-        push_warning("UpperBodyAimModifier is not assigned.")
+    pass
+    # if not upper_body_aim_modifier:
+    #     push_warning("UpperBodyAimModifier is not assigned.")
 
     # if not weapon_rig:
     #     push_warning("WeaponRig is not assigned.")

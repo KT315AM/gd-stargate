@@ -39,3 +39,26 @@ static func _collect_unique_nodes(current: Node, root: Node, result: Dictionary[
 
         if not child.scene_file_path:
             _collect_unique_nodes(child, root, result)
+
+
+static func spawn_from_packed(
+    scene: PackedScene,
+    parent: Node,
+    position: Vector3 = Vector3.ZERO,
+    rotation: Vector3 = Vector3.ZERO,
+    scale: Vector3 = Vector3.ONE
+    ) -> Node:
+    if not scene or not parent:
+        return null
+    
+    var obj = scene.instantiate()
+    if not obj:
+        return null
+    
+    if obj is Node3D:
+        obj.position = position
+        obj.rotation = rotation
+        obj.scale = scale
+
+    parent.add_child(obj)
+    return obj

@@ -66,3 +66,9 @@ func _validate_item(item: DatabaseItem, path: String) -> bool:
 		return false
 
 	return true
+
+
+func print_stats() -> void:
+	print("Database '%s'" % self)
+	print("Data source: %s" % data_path)
+	print("Total items: %d" % _items.size())

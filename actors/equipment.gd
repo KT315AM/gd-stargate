@@ -24,6 +24,8 @@ enum Type
 }
 
 
+@export var info: EquipmentInfo
+
 ## Can be armed/unarmed when equipped
 @export var armable := false
 

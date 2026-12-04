@@ -36,8 +36,8 @@ func get_item_count(item_id: int) -> int:
 	return cell.count if cell else 0
 
 
-func get_item(item_id: int) -> Item:
-	return DB.items.get_item(item_id) as Item
+func get_item(item_id: int) -> ItemInfo:
+	return DB.items.get_item(item_id) as ItemInfo
 
 
 func has_item(item_id: int, count: int = 1) -> bool:

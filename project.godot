@@ -18,7 +18,7 @@ config/icon="uid://dkw45g0fah2nu"
 [autoload]
 
 DebugDraw="*uid://ct6w8cwrllc7n"
-DB="*res://scripts/data/db.gd"
+DB="*res://scripts/data/db/db.gd"
 
 [display]
 
