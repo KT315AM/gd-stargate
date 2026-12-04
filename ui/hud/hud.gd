@@ -70,8 +70,8 @@ func _refresh_weapon() -> void:
     if not weapon:
         return
 
-    weapon_name_label.text = weapon.display_name if weapon.display_name else weapon.name
-    weapon_icon.texture = weapon.icon
-    weapon_icon.visible = weapon.icon != null
-    weapon_icon_placeholder.visible = weapon.icon == null
+    weapon_name_label.text = weapon.info.name if weapon.info.name else weapon.name
+    weapon_icon.texture = weapon.info.icon
+    weapon_icon.visible = weapon.info.icon != null
+    weapon_icon_placeholder.visible = weapon.info.icon == null
     ammunition_label.text = "AMMO: --"

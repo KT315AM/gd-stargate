@@ -17,10 +17,11 @@ func _on_attack() -> void:
     if not caster:
         return
 
+    var stats := info.stats as WeaponStats
     var origin := caster.global_position
     var direction : = -caster.global_transform.basis.z
-    direction = MathUtils.apply_spread_deg(direction, spread, caster.global_transform.basis)
-    var end := origin + direction * max_distance
+    direction = MathUtils.apply_spread_deg(direction, stats.spread, caster.global_transform.basis)
+    var end := origin + direction * stats.max_distance
     var query := PhysicsRayQueryParameters3D.create(origin, end)
 
     # Ignore the player and weapon.
@@ -32,7 +33,7 @@ func _on_attack() -> void:
     if result.is_empty():
         return
 
-    process_hit(result.collider, DamageInfo.create(damage, damage_type, self, character, result.position, result.normal))
+    process_hit(result.collider, DamageInfo.create(stats.damage, stats.damage_type, self, character, result.position, result.normal))
     DebugDraw.draw_line(origin, end)
 
 

@@ -16,8 +16,9 @@ func _on_attack() -> void:
     if not projectile_scene or not caster:
         return
 
+    var stats := info.stats as WeaponStats
     var direction := -caster.global_transform.basis.z
-    direction = MathUtils.apply_spread_deg(direction, spread, caster.global_transform.basis)
+    direction = MathUtils.apply_spread_deg(direction, stats.spread, caster.global_transform.basis)
     direction = direction.normalized()
 
     var projectile := projectile_scene.instantiate() as Projectile
@@ -36,5 +37,5 @@ func _on_attack() -> void:
 
     projectile_parent.add_child(projectile)
     projectile.global_transform = Transform3D(Basis.looking_at(direction, up), spawn_position)
-    projectile.configure(damage, damage_type, self, character, projectile_lifetime)
+    projectile.configure(stats.damage, stats.damage_type, self, character, projectile_lifetime)
     projectile.launch(direction, projectile_speed)

@@ -21,26 +21,6 @@ signal hit(target: Node, damage: DamageInfo)
 signal state_changed(previous_state: State, new_state: State)
 
 
-@export_group("Weapon Settings")
-
-## Display name shown in the HUD. Falls back to the node name when empty.
-@export var display_name: StringName
-
-## HUD icon for this weapon.
-@export var icon: Texture2D
-
-## Damage per hit
-@export var damage: float = 10.0
-
-## Damage type
-@export var damage_type := DamageInfo.Type.KINETIC
-
-## Attack speed, attacks per second
-@export var attack_rate: float = 1.0
-@export var max_distance: float = 1000.0
-
-## Deviation from aim, degrees
-@export var spread: float = 0.5
 @export var state: State = State.UNARMED
 
 @export_group("Locomotion")
@@ -120,7 +100,7 @@ func start_attack() -> void:
     if not _attack_timer.is_stopped():
         return
 
-    _attack_timer.start(1 / max(attack_rate, 0.01))
+    _attack_timer.start(1 / max((info.stats as WeaponStats).attack_rate, 0.01))
     _on_attack_started()
     attack()
 

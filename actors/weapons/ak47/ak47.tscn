@@ -14,7 +14,6 @@ metadata/_custom_type_script = "uid://c6ak5qrq82rg6"
 
 [node name="AK47" type="Node3D" unique_id=1882503277]
 script = ExtResource("1_new74")
-attack_rate = 3.0
 state = 1
 locomotion_profile = SubResource("Resource_1a6h2")
 info = ExtResource("4_u4o0l")
