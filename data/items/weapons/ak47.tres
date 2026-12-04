@@ -1,11 +1,19 @@
 [gd_resource type="Resource" script_class="WeaponInfo" format=3 uid="uid://c7g2nj8chvg6v"]
 
 [ext_resource type="Script" uid="uid://dlkwgmxcys4ho" path="res://scripts/data/items/weapon_info.gd" id="1_snh0r"]
+[ext_resource type="Script" uid="uid://dc3sy4ybf6u2m" path="res://scripts/data/items/weapon_stats.gd" id="2_n7o1p"]
+
+[sub_resource type="Resource" id="Resource_gc6ak"]
+script = ExtResource("2_n7o1p")
+damage = 11.1
+attack_rate = 3.0
+metadata/_custom_type_script = "uid://dc3sy4ybf6u2m"
 
 [resource]
 script = ExtResource("1_snh0r")
 type = 2
 name = "AK47"
 scene_path = "uid://dangrgr0v8cyv"
+stats = SubResource("Resource_gc6ak")
 id = 1001
 metadata/_custom_type_script = "uid://dlkwgmxcys4ho"

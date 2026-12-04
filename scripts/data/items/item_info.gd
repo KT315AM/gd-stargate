@@ -26,7 +26,7 @@ var cost: float = 0.0
 @export_range(0.0, 1000000.0, 0.001, "or_greater")
 var weight: float = 0.0
 
-@export var stats: Resource
+@export var stats: ItemStats
 
 
 var scene: PackedScene:
