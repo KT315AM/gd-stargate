@@ -11,7 +11,6 @@ metadata/_custom_type_script = "uid://dc3sy4ybf6u2m"
 
 [resource]
 script = ExtResource("1_snh0r")
-type = 2
 name = "AK47"
 scene_path = "uid://dangrgr0v8cyv"
 stats = SubResource("Resource_gc6ak")

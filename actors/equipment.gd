@@ -1,6 +1,19 @@
 class_name Equipment
-extends Node3D
-## Base class for all equippable actors
+extends Item
+## Base class for equippable actors.
+
+
+enum EquipmentType
+{
+    NONE = 0,
+    WEAPON = 1,
+    ARMOR = 2,
+    CLOTHES = 3,
+    ACCESSORY = 4,
+    AMMUNITION = 5,
+    TOOL = 6,
+    DECORATION = 7
+}
 
 
 enum Slot
@@ -11,20 +24,6 @@ enum Slot
     RIGHT_HAND = 41
 }
 
-enum Type
-{
-    UNDEFINED = 0,
-    ARMOR = 1,
-    CLOTHES = 2,
-    WEAPON = 3,
-    TOOL = 4,
-    AMMUNITION = 5,
-    ACCESSORY = 5,
-    DECORATION = 6
-}
-
-
-@export var info: EquipmentInfo
 
 ## Can be armed/unarmed when equipped
 @export var armable := false
@@ -36,6 +35,7 @@ enum Type
 @export var supported_slots: Array[Slot] = []
 
 
+var equipment_type := EquipmentType.NONE
 var character: Character
 var current_slot: Slot
 
@@ -51,6 +51,10 @@ var attached: bool:
 
 var equipped: bool:
     get: return current_slot != Slot.NONE
+
+
+func _init() -> void:
+    item_type = ItemType.EQUIPMENT
 
 
 func is_slot_supported(slot: Slot):

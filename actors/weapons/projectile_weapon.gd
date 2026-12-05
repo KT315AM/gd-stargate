@@ -10,6 +10,11 @@ extends Weapon
 @export var projectile_lifetime: float = 5.0
 
 
+func _init() -> void:
+    super()
+    weapon_type = WeaponType.PROJECTILE
+
+
 func _on_attack() -> void:
     super()
 

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponInfo" format=3 uid="uid://bixefjh0jc2vw"]
+
+[ext_resource type="Script" uid="uid://dlkwgmxcys4ho" path="res://scripts/data/items/weapon_info.gd" id="1_e1hvf"]
+[ext_resource type="Script" uid="uid://dc3sy4ybf6u2m" path="res://scripts/data/items/weapon_stats.gd" id="2_eoibs"]
+
+[sub_resource type="Resource" id="Resource_1eomp"]
+script = ExtResource("2_eoibs")
+damage = 30.0
+damage_type = 2
+attack_rate = 0.33
+spread = 1.0
+metadata/_custom_type_script = "uid://dc3sy4ybf6u2m"
+
+[resource]
+script = ExtResource("1_e1hvf")
+name = "Rocket Launcher"
+scene_path = "uid://f8kj3piwue2j"
+stats = SubResource("Resource_1eomp")
+id = 1002
+metadata/_custom_type_script = "uid://dlkwgmxcys4ho"

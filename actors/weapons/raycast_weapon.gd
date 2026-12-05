@@ -1,9 +1,14 @@
 class_name RaycastWeapon
 extends Weapon
-## Base class for raycast weapons
+## Base class for raycast weapons.
 
 
 var _exclude_rids: Array[RID]
+
+
+func _init() -> void:
+    super()
+    weapon_type = WeaponType.RAYCAST
 
 
 func _ready() -> void:

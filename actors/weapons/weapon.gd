@@ -2,7 +2,16 @@
 
 class_name Weapon
 extends Equipment
-## Base class for all weapons
+## Base class for weapons.
+
+
+enum WeaponType
+{
+    NONE = 0,
+    RAYCAST = 1,
+    PROJECTILE = 2,
+    MELEE = 3,
+}
 
 
 enum State
@@ -34,6 +43,7 @@ signal state_changed(previous_state: State, new_state: State)
 @export var muzzle: Node3D
 
 
+var weapon_type := WeaponType.NONE
 var camera: Camera3D
 var _attack_timer: Timer
 
@@ -49,6 +59,8 @@ var can_attack: bool:
 
 
 func _init() -> void:
+    super()
+    equipment_type = EquipmentType.WEAPON
     armable = true
     attachable = true
     supported_slots = [Slot.RIGHT_HAND, Slot.LEFT_HAND]

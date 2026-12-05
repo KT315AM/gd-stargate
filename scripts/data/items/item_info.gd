@@ -3,18 +3,6 @@ extends DatabaseItem
 ## Defines the static data of an item.
 
 
-enum Type {
-	GENERIC,
-	EQUIPMENT,
-	WEAPON,
-	AMMUNITION,
-	CONSUMABLE,
-	RESOURCE,
-	QUEST,
-}
-
-
-@export var type: Type = Type.GENERIC
 @export var name: String = ""
 @export_multiline var description: String = ""
 @export var icon: Texture2D
