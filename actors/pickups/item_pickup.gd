@@ -23,4 +23,6 @@ func _apply_effect(consumer: Node) -> bool:
     if not inventory:
         return false
 
-    return inventory.add_item(item_info.id, count) == count
+    var added_count := inventory.add_item(item_info.id, count)
+    count -= added_count
+    return count <= 0

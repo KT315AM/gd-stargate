@@ -31,18 +31,28 @@ func _setup_reactivity() -> void:
         _reactivity_component.name = "ReactivityComponent"
         add_child(_reactivity_component)
 
-    if autoconsumable:
-        _reactivity_component.reaction_started.connect(_on_reaction_started)
-    else:
-        _reactivity_component.interaction_started.connect(_on_interaction_started)
+    _reactivity_component.reaction_started.connect(_on_reaction_started)
+    _reactivity_component.reaction_stopped.connect(_on_reaction_stopped)
+    _reactivity_component.interaction_started.connect(_on_interaction_started)
+    _reactivity_component.interaction_stopped.connect(_on_interaction_stopped)
 
 
 func _on_reaction_started(initiator: Node) -> void:
-    _try_consume(initiator)
+    if autoconsumable:
+        _try_consume(initiator)
+
+
+func _on_reaction_stopped(_initiator: Node) -> void:
+    pass
 
 
 func _on_interaction_started(initiator: Node) -> void:
-    _try_consume(initiator)
+    if not autoconsumable:
+        _try_consume(initiator)
+
+
+func _on_interaction_stopped(_initiator: Node) -> void:
+    pass
 
 
 func _try_consume(consumer: Node) -> void:
@@ -56,6 +66,6 @@ func _try_consume(consumer: Node) -> void:
     TFX.pop_out(self, consume_animation_duration, true)
 
 
-## Override to apply the pickup effect. Return true when the pickup was consumed.
+## Override to apply the pickup effect. Return true when the pickup is consumed.
 func _apply_effect(_consumer: Node) -> bool:
     return false
