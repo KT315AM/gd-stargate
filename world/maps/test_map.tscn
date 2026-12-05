@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ba4tigpsnm7nx" path="res://actors/characters/dummy/dummy.tscn" id="4_hg5jy"]
 [ext_resource type="PackedScene" uid="uid://b7gv8nl6j5ygc" path="res://actors/characters/skeleton_minion/skeleton_minion.tscn" id="5_usb5b"]
 [ext_resource type="PackedScene" uid="uid://n1b6n1nwuw84" path="res://actors/characters/barb/barb.tscn" id="5_xrl57"]
-[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" uid="uid://di4ieyhuc4ej7" path="res://ui/hud/hud.tscn" id="6_hud"]
 
 [sub_resource type="Environment" id="Environment_hg5jy"]
 
