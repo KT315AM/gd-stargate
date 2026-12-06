@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c5mr8xr1bf3v4"]
+
+[ext_resource type="Script" uid="uid://dg7wyjvqqipbf" path="res://actors/pickups/health_pickup.gd" id="1_dqif2"]
+[ext_resource type="PackedScene" uid="uid://c14qa8enbpqa6" path="res://assets/upp/pickups/Heart.gltf" id="2_i8eyi"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vctyv"]
+
+[node name="HealthPickup" type="Node3D" unique_id=447843719]
+script = ExtResource("1_dqif2")
+scene = ExtResource("2_i8eyi")
+autoconsumable = true
+metadata/_custom_type_script = "uid://dg7wyjvqqipbf"
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1625684885]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1696039567]
+shape = SubResource("SphereShape3D_vctyv")

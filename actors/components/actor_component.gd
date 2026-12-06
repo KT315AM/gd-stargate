@@ -13,3 +13,7 @@ func _init() -> void:
 func _enter_tree() -> void:
     if not actor:
         actor = owner if owner else get_parent()
+    
+    # for dynamically added components
+    if not owner:
+        owner = actor

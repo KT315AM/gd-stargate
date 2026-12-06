@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://3qjouuycocdh"]
+
+[resource]
+resource_name = "Gem_Green"
+cull_mode = 2
+albedo_color = Color(0.5691523, 0.8266568, 0, 1)
+roughness = 0.5

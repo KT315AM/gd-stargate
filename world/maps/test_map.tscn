@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://d26nkce3sf1uy" path="res://world/cameras/top_down_camera.tscn" id="2_e4y4c"]
 [ext_resource type="PackedScene" uid="uid://5r5w8wfwxq7l" path="res://world/blocking/wall.tscn" id="3_e4y4c"]
+[ext_resource type="PackedScene" uid="uid://c5mr8xr1bf3v4" path="res://actors/pickups/health_pickup.tscn" id="3_q42gp"]
 [ext_resource type="PackedScene" uid="uid://qqq85e268e03" path="res://assets/kk/world/space_base/windturbine_tall.tscn" id="3_xrl57"]
 [ext_resource type="PackedScene" uid="uid://ba4tigpsnm7nx" path="res://actors/characters/dummy/dummy.tscn" id="4_hg5jy"]
 [ext_resource type="PackedScene" uid="uid://b7gv8nl6j5ygc" path="res://actors/characters/skeleton_minion/skeleton_minion.tscn" id="5_usb5b"]
@@ -85,6 +86,14 @@ transform = Transform3D(-0.4579938, 0, 0.88895535, 0, 1, 0, -0.88895535, 0, -0.4
 
 [node name="WindturbineTall3" parent="Level/Rx" unique_id=1573811586 instance=ExtResource("3_xrl57")]
 transform = Transform3D(-0.045375325, 0, 0.99897003, 0, 1, 0, -0.99897003, 0, -0.045375325, -10.964557, 0, -1.2053406)
+
+[node name="Pickups" type="Node" parent="Level" unique_id=924784553]
+
+[node name="HealthPickup" parent="Level/Pickups" unique_id=447843719 instance=ExtResource("3_q42gp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.929805, 1, 12.594988)
+
+[node name="HealthPickup2" parent="Level/Pickups" unique_id=1103026390 instance=ExtResource("3_q42gp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.929805, 1, 12.594988)
 
 [node name="HUD" parent="." unique_id=446209958 instance=ExtResource("6_hud")]
 player_path = NodePath("../Barb")
