@@ -63,6 +63,25 @@ func _update_movement(delta: float) -> void:
     character.velocity.z = current_velocity.z
 
 
+func _get_facing_relative_direction(input_direction: Vector2) -> Vector3:
+    if input_direction == Vector2.ZERO or not character.model:
+        return Vector3.ZERO
+
+    var character_right := character.model.global_basis.x
+    var character_backward := character.model.global_basis.z
+    character_right.y = 0.0
+    character_backward.y = 0.0
+    character_right = character_right.normalized()
+    character_backward = character_backward.normalized()
+
+    var direction := (
+        character_right * input_direction.x
+        + character_backward * input_direction.y
+    )
+
+    return direction.normalized()
+
+
 func _get_screen_space_direction(input_direction: Vector2) -> Vector3:
     if input_direction == Vector2.ZERO:
         return Vector3.ZERO

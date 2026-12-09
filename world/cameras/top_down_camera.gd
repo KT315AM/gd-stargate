@@ -52,6 +52,8 @@ var _target_yaw: float
 
 
 func _ready() -> void:
+    physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+    
     _current_distance = camera.position.length()
     _target_distance = _current_distance
 
