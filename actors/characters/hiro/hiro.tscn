@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://dlel1piv7tka" path="res://actors/characters/components/animation_component.gd" id="8_g6d0x"]
 [ext_resource type="Script" uid="uid://bymvub8yu5tnp" path="res://actors/characters/components/health_component.gd" id="10_health"]
 [ext_resource type="Script" uid="uid://hp4jxyepujtt" path="res://actors/characters/components/combat_component.gd" id="11_combat"]
-[ext_resource type="Script" uid="uid://cev4t6d2chou2" path="res://actors/characters/components/strafe_movement_component.gd" id="12_3ft85"]
+[ext_resource type="Script" path="res://actors/characters/components/player_movement_component.gd" id="12_3ft85"]
 [ext_resource type="Script" uid="uid://dxrdq8bmxpn6s" path="res://actors/characters/components/equipment_component.gd" id="13_equip"]
 [ext_resource type="Script" uid="uid://vyt0xuoym5ns" path="res://actors/characters/components/survey_component.gd" id="14_survey"]
 [ext_resource type="Script" uid="uid://p0eewk8qjjp3" path="res://actors/characters/components/interaction_component.gd" id="15_interaction"]

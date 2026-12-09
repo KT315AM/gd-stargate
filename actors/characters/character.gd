@@ -3,10 +3,20 @@ extends CharacterBody3D
 ## Base class for all characters.
 
 
+enum CharacterState
+{
+    Idle,
+    Combat,
+    Interaction,
+}
+
+
 var _logger := GameLogger.new("Character")
 
 
 @export var info: CharacterInfo
+
+var state: CharacterState = CharacterState.Idle
 
 # Basic nodes
 @onready var collider: CollisionShape3D = get_node_or_null(^"Collider")
