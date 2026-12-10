@@ -23,6 +23,7 @@ external_skeleton = NodePath("")
 
 [node name="LeftHandSlot" type="Node3D" parent="LeftHandBA" unique_id=1564570480]
 unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
 [node name="RightHandBA" type="BoneAttachment3D" parent="." unique_id=589183383]
 transform = Transform3D(-0.999999, 4.6839318e-07, 4.5751068e-07, 3.9800034e-07, -5.8875344e-07, 0.99999946, 3.9761645e-07, 0.99999946, 5.358822e-07, -0.6623492, 0.7869458, -5.457043e-07)
@@ -33,3 +34,4 @@ external_skeleton = NodePath("")
 
 [node name="RightHandSlot" type="Node3D" parent="RightHandBA" unique_id=271612304]
 unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)

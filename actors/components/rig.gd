@@ -13,11 +13,10 @@ var external_skeleton: NodePath:
     set(value):
         external_skeleton = value
 
-        if Engine.is_editor_hint():
-            var path = NodePath("..".path_join(value)) if value else value
-            for child in get_children():
-                if child is BoneAttachment3D:
-                    child.external_skeleton = path
+        var path = NodePath("..".path_join(value)) if value else value
+        for child in get_children():
+            if child is BoneAttachment3D:
+                child.external_skeleton = path
 
 
 var _slots: Dictionary[StringName, Node]
