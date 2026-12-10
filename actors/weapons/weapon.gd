@@ -31,6 +31,8 @@ signal state_changed(previous_state: State, new_state: State)
 
 
 @export var state: State = State.UNARMED
+@export var stance := Constants.Stance.UNARMED
+
 
 @export_group("Locomotion")
 ## Animation set used while this weapon is equipped.

@@ -16,3 +16,6 @@ const TRAIT_LAYER_INTERACTABLE = 1 << 18
 
 ## Damageable actors can take damage and always has `health_component: HealthComponent` property.
 const TRAIT_LAYER_DAMAGEABLE = 1 << 19
+
+
+enum Stance { UNARMED, PISTOL, RIFLE }
