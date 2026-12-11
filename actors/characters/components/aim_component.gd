@@ -9,6 +9,8 @@ extends CharacterComponent
 @export_range(1.0, 1000.0, 1.0)
 var max_aim_distance: float = 100.0
 
+var aim_position: Vector3
+var aim_object: Node
 
 func _ready() -> void:
     pass
@@ -19,17 +21,17 @@ func _ready() -> void:
     #     push_warning("WeaponRig is not assigned.")
 
 
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
     _update_aim()
 
 
 func _update_aim() -> void:
-    if not upper_body_aim_modifier:
-        return
+    # if not upper_body_aim_modifier:
+    #     return
 
     var camera := get_viewport().get_camera_3d()
     if not camera:
-        upper_body_aim_modifier.clear_aim_target()
+        # upper_body_aim_modifier.clear_aim_target()
         return
 
     var mouse_position := get_viewport().get_mouse_position()
@@ -41,13 +43,15 @@ func _update_aim() -> void:
     query.exclude = [character.get_rid()]
 
     var hit := character.get_world_3d().direct_space_state.intersect_ray(query)
-    var aim_target: Vector3 = ray_end
-
     if not hit.is_empty():
-        aim_target = hit["position"]
+        aim_position = hit.position
+        aim_object = hit.collider
+    else:
+        aim_position = ray_end
+        aim_object = null
 
-    upper_body_aim_modifier.set_aim_target(aim_target)
-    _update_weapon_rig(aim_target)
+    # upper_body_aim_modifier.set_aim_target(aim_target)
+    # _update_weapon_rig(aim_target)
 
 
 func _update_weapon_rig(aim_target: Vector3) -> void:
