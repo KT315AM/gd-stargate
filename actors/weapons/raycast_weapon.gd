@@ -24,7 +24,7 @@ func _on_attack() -> void:
 
     var stats := info.stats as WeaponStats
     var origin := caster.global_position
-    var direction : = -caster.global_transform.basis.z
+    var direction : = character.aim_component.aim_position - origin
     direction = MathUtils.apply_spread_deg(direction, stats.spread, caster.global_transform.basis)
     var end := origin + direction * stats.max_distance
     var query := PhysicsRayQueryParameters3D.create(origin, end)

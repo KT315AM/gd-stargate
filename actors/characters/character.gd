@@ -25,24 +25,31 @@ var state: CharacterState = CharacterState.Idle
 @onready var name_label: WorldLabel = get_node_or_null(^"NameLabel")
 
 # Components
+var aim_component: AimComponent:
+    get:
+        if not aim_component:
+            aim_component = get_node_or_null(^"%AimComponent")
+        
+        return aim_component
+
 var health_component: HealthComponent:
     get:
         if not health_component:
-            health_component = get_node_or_null(^"HealthComponent")
+            health_component = get_node_or_null(^"%HealthComponent")
         
         return health_component
 
 var combat_component: CombatComponent:
     get:
         if not combat_component:
-            combat_component = get_node_or_null(^"CombatComponent")
+            combat_component = get_node_or_null(^"%CombatComponent")
         
         return combat_component
 
 var equipment_component: EquipmentComponent:
     get:
         if not equipment_component:
-            equipment_component = get_node_or_null(^"EquipmentComponent")
+            equipment_component = get_node_or_null(^"%EquipmentComponent")
         
         return equipment_component
 

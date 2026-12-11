@@ -50,16 +50,6 @@ var camera: Camera3D
 var _attack_timer: Timer
 
 
-var can_arm: bool:
-    get: return state == State.UNARMED
-
-var can_unarm: bool:
-    get: return state == State.ARMED or state == State.FAULTY
-
-var can_attack: bool:
-    get: return state == State.ARMED
-
-
 func _init() -> void:
     super()
     equipment_type = EquipmentType.WEAPON
@@ -82,22 +72,34 @@ func _ready() -> void:
         caster = muzzle if muzzle else camera
 
 
+func can_arm() -> bool:
+    return state == State.UNARMED
+
+
+func can_unarm() -> bool:
+    return state == State.ARMED or state == State.FAULTY
+
+
+func can_attack()-> bool:
+    return character and state == State.ARMED
+
+
 func arm():
-    if not can_arm:
+    if not can_arm():
         return
 
     _set_state(State.ARMED)
 
 
 func unarm():
-    if not can_unarm:
+    if not can_unarm():
         return
 
     _set_state(State.UNARMED)
 
 
 func attack() -> void:
-    if not can_attack:
+    if not can_attack():
         return
 
     _set_state(State.ATTACKING)
@@ -108,7 +110,7 @@ func attack() -> void:
 
 
 func start_attack() -> void:
-    if not can_attack:
+    if not can_attack():
         return
 
     if not _attack_timer.is_stopped():

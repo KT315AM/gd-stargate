@@ -17,7 +17,7 @@ func _input(event: InputEvent) -> void:
 
 func _handle_attack_action(event: InputEvent, action: StringName, weapon: Weapon) -> void:
     if event.is_action_pressed(action):
-        if weapon and weapon.can_attack and not _active_weapons.has(action):
+        if weapon and weapon.can_attack() and not _active_weapons.has(action):
             if not weapon.hit.is_connected(_on_weapon_hit):
                 weapon.hit.connect(_on_weapon_hit)
 

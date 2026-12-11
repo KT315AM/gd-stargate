@@ -53,6 +53,7 @@ func equip(equipment: Equipment, slot: Equipment.Slot = Equipment.Slot.NONE) -> 
         return false
 
     _equipment_registry[slot] = equipment
+    equipment.character = character
     equipment.current_slot = slot
 
     if equipment.attachable and character.rig:
@@ -105,7 +106,8 @@ func unequip_slot(slot: Equipment.Slot) -> Equipment:
 
     if equipment.attached and character.rig:
         character.rig.detach(equipment, equipment.current_rig_slot)
-
+    
+    equipment.character = null
     equipment.current_slot = Equipment.Slot.NONE
     equipment_changed.emit(slot, null)
     return equipment
