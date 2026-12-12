@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CharacterRigProfile" format=3 uid="uid://jc476xg3nh4c"]
+
+[ext_resource type="Script" uid="uid://dapkpowpn7clj" path="res://scripts/data/character_rig_profile.gd" id="1_42riu"]
+
+[resource]
+script = ExtResource("1_42riu")
+upper_root_bone = &"mixamorig1_Spine"
+clip_map = Dictionary[StringName, StringName]({
+&"idle": &"mx_movement_unarmed/idle",
+&"pose_pistol": &"mx_movement_pistol/pistol_aiming_idle",
+&"pose_rifle": &"mx_movement_rifle/rifle_aiming_idle",
+&"run_forward": &"mx_movement_unarmed/run",
+&"run_strafe_left": &"mx_movement_unarmed/run_strafe_left",
+&"run_strafe_right": &"mx_movement_unarmed/run_strafe_right",
+&"walk_backward": &"mx_movement_unarmed/walk_backward",
+&"walk_forward": &"mx_movement_unarmed/walk"
+})
+metadata/_custom_type_script = "uid://dapkpowpn7clj"

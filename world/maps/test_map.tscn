@@ -6,8 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://qqq85e268e03" path="res://assets/kk/world/space_base/windturbine_tall.tscn" id="3_xrl57"]
 [ext_resource type="PackedScene" uid="uid://ba4tigpsnm7nx" path="res://actors/characters/dummy/dummy.tscn" id="4_hg5jy"]
 [ext_resource type="PackedScene" uid="uid://b7gv8nl6j5ygc" path="res://actors/characters/skeleton_minion/skeleton_minion.tscn" id="5_usb5b"]
-[ext_resource type="PackedScene" uid="uid://n1b6n1nwuw84" path="res://actors/characters/barb/barb.tscn" id="5_xrl57"]
 [ext_resource type="PackedScene" uid="uid://di4ieyhuc4ej7" path="res://ui/hud/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" uid="uid://ch38rq88k53lg" path="res://actors/characters/hiro/hiro.tscn" id="8_q42gp"]
 
 [sub_resource type="Environment" id="Environment_hg5jy"]
 
@@ -96,14 +96,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.929805, 1, 12.594988)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.929805, 1, 12.594988)
 
 [node name="HUD" parent="." unique_id=446209958 instance=ExtResource("6_hud")]
-player_path = NodePath("../Barb")
+player_path = NodePath("../Hiro")
 
 [node name="TopDownCamera" parent="." unique_id=1414056634 node_paths=PackedStringArray("target") instance=ExtResource("2_e4y4c")]
-target = NodePath("../Barb")
+target = NodePath("../Hiro")
 min_distance = 2.0
-
-[node name="Barb" parent="." unique_id=138661955 instance=ExtResource("5_xrl57")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.682299, 0, 2.8263094)
 
 [node name="Dummy" parent="." unique_id=1095750906 instance=ExtResource("4_hg5jy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4039135, 0, -5.9921713)
@@ -113,6 +110,8 @@ transform = Transform3D(-0.26412776, 0, 0.9644877, 0, 1, 0, -0.9644877, 0, -0.26
 
 [node name="SenseComponent" parent="SkeletonMinion" index="3" unique_id=654286195]
 vision_range = 2.0
+
+[node name="Hiro" parent="." unique_id=1293729221 instance=ExtResource("8_q42gp")]
 
 [editable path="SkeletonMinion"]
 [editable path="SkeletonMinion/Model"]
