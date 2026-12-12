@@ -26,13 +26,13 @@ enum Slot
 
 
 ## Can be armed/unarmed when equipped
-@export var armable := false
+var armable := false
 
 ## Can be attached to rig
-@export var attachable := false
+var attachable := false
 
 ## Possible equippable slots
-@export var supported_slots: Array[Slot] = []
+var supported_slots: Array[Slot] = []
 
 
 var equipment_type := EquipmentType.NONE

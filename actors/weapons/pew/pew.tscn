@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cpxd0jewpw8wo"]
+
+[ext_resource type="Script" uid="uid://bhbww3opg80d8" path="res://actors/weapons/raycast_weapon.gd" id="1_rxp8c"]
+[ext_resource type="PackedScene" uid="uid://bqv01ni8vidvn" path="res://actors/weapons/pew/pew.glb" id="2_qiiwd"]
+[ext_resource type="Resource" uid="uid://jwmntjtsfika" path="res://data/items/weapons/pew.tres" id="2_u6i3g"]
+
+[node name="Pew" type="Node3D" unique_id=845913853]
+script = ExtResource("1_rxp8c")
+state = 1
+stance = 1
+info = ExtResource("2_u6i3g")
+metadata/_custom_type_script = "uid://bhbww3opg80d8"
+
+[node name="Model" parent="." unique_id=1932398296 instance=ExtResource("2_qiiwd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.016972445, -0.04773511)
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1122048830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.053108618, -0.10818102)
+
+[editable path="Model"]

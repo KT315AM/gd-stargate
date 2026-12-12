@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponInfo" format=3 uid="uid://jwmntjtsfika"]
+
+[ext_resource type="Script" uid="uid://dlkwgmxcys4ho" path="res://scripts/data/items/weapon_info.gd" id="1_jga30"]
+[ext_resource type="Script" uid="uid://dc3sy4ybf6u2m" path="res://scripts/data/items/weapon_stats.gd" id="2_7n7al"]
+
+[sub_resource type="Resource" id="Resource_retnp"]
+script = ExtResource("2_7n7al")
+damage = 5.0
+max_distance = 500.0
+spread = 0.2
+metadata/_custom_type_script = "uid://dc3sy4ybf6u2m"
+
+[resource]
+script = ExtResource("1_jga30")
+name = "Pew"
+description = "Generic pistol"
+scene_path = "uid://cpxd0jewpw8wo"
+stats = SubResource("Resource_retnp")
+id = 101010100
+metadata/_custom_type_script = "uid://dlkwgmxcys4ho"
