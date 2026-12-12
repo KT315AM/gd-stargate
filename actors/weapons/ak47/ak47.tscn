@@ -2,21 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://dc2jvm771lbv6" path="res://actors/weapons/ak47/ak47.glb" id="1_168fa"]
 [ext_resource type="Script" uid="uid://bhbww3opg80d8" path="res://actors/weapons/raycast_weapon.gd" id="1_new74"]
-[ext_resource type="AnimationLibrary" uid="uid://b0oqpgstbldge" path="res://assets/mx/characters/animations/movement/rifle/mx_movement_rifle.tres" id="2_q142g"]
-[ext_resource type="Script" uid="uid://c6ak5qrq82rg6" path="res://scripts/data/locomotion_animation_profile.gd" id="3_u4o0l"]
 [ext_resource type="Resource" uid="uid://c7g2nj8chvg6v" path="res://data/items/weapons/ak47.tres" id="4_u4o0l"]
-
-[sub_resource type="Resource" id="Resource_1a6h2"]
-script = ExtResource("3_u4o0l")
-animation_library = ExtResource("2_q142g")
-library_name = &"mx_movement_rifle"
-metadata/_custom_type_script = "uid://c6ak5qrq82rg6"
 
 [node name="AK47" type="Node3D" unique_id=1882503277]
 script = ExtResource("1_new74")
 state = 1
 stance = 2
-locomotion_profile = SubResource("Resource_1a6h2")
 info = ExtResource("4_u4o0l")
 
 [node name="Model" parent="." unique_id=1940885653 instance=ExtResource("1_168fa")]

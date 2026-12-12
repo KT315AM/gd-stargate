@@ -34,11 +34,6 @@ signal state_changed(previous_state: State, new_state: State)
 @export var stance := Constants.Stance.UNARMED
 
 
-@export_group("Locomotion")
-## Animation set used while this weapon is equipped.
-@export var locomotion_profile: LocomotionAnimationProfile
-
-
 @export_group("References")
 ## Object used as origin of emission (raycasts, projectiles). Defaults to Muzzle or Camera.
 @export var caster: Node3D
