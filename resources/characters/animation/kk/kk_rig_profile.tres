@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterRigProfile" format=3 uid="uid://kwjnpp7775pu"]
+
+[ext_resource type="Script" uid="uid://dapkpowpn7clj" path="res://scripts/data/character_rig_profile.gd" id="1_crd3e"]
+
+[resource]
+script = ExtResource("1_crd3e")
+upper_root_bone = &"spine"
+clip_map = Dictionary[StringName, StringName]({
+&"idle": &"Rig_Medium_General/Idle_A",
+&"pose_pistol": &"Rig_Medium_CombatRanged/Ranged_1H_Aiming",
+&"pose_rifle": &"Rig_Medium_CombatRanged/Ranged_2H_Aiming",
+&"run_forward": &"Rig_Medium_MovementBasic/Running_A",
+&"run_strafe_left": &"Rig_Medium_MovementAdvanced/Running_Strafe_Left",
+&"run_strafe_right": &"Rig_Medium_MovementAdvanced/Running_Strafe_Right",
+&"walk_backward": &"Rig_Medium_MovementAdvanced/Walking_Backwards",
+&"walk_forward": &"Rig_Medium_MovementBasic/Walking_A"
+})

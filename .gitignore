@@ -3,6 +3,8 @@
 .vscode/
 addons/
 /android/
+*.depren
+*.uidpren
 
 # Game specific
 _temp/
