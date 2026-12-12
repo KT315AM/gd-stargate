@@ -1,6 +1,6 @@
 [gd_resource type="AnimationLibrary" format=3 uid="uid://dtcvlhq7y1duj"]
 
-[ext_resource type="Animation" uid="uid://can3oy64803ab" path="res://assets/mx/characters/animations/movement/pistol/pistol_aiming_idle.res" id="1_ymw8w"]
+[ext_resource type="Animation" uid="uid://brk6ofdw84ksw" path="res://assets/mx/characters/animations/movement/pistol/pistol_aiming_idle.res" id="1_ymw8w"]
 
 [resource]
 _data = {
