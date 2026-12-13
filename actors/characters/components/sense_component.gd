@@ -92,12 +92,15 @@ func _draw_vision_fov() -> void:
     var center_angle := atan2(forward.z, forward.x)
     var half_angle := deg_to_rad(vision_angle * 0.5)
     DebugDraw.draw_arc(
+        self,
         character.global_position + Vector3.UP * 0.05,
         vision_range,
         center_angle - half_angle,
         center_angle + half_angle,
         32,
-        Color.YELLOW
+        Color.YELLOW,
+        0.0,
+        true
     )
 
 
@@ -236,6 +239,7 @@ func _receive_sound(source: Node, position: Vector3, loudness: float) -> void:
 
     if debug:
         DebugDraw.draw_box(
+            self,
             position + Vector3.UP * 0.15,
             Vector3(0.3, 0.3, 0.3),
             Color.ORANGE

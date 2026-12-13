@@ -28,7 +28,6 @@ var _target: Node3D
 var _survey_timer: float = 0.0
 var _candidates: Dictionary[int, Node3D] = {}
 var _overlap_targets: Dictionary[int, int] = {}
-var _debug_mesh_instance: MeshInstance3D
 
 
 func _ready() -> void:
@@ -59,9 +58,6 @@ func _process(delta: float) -> void:
 func _physics_process(_delta: float) -> void:
     if debug:
         _draw_debug_visualization()
-    elif is_instance_valid(_debug_mesh_instance):
-        _debug_mesh_instance.queue_free()
-        _debug_mesh_instance = null
 
 
 func _get_or_create_survey_area() -> Area3D:
@@ -236,12 +232,7 @@ func _draw_debug_visualization() -> void:
     if not _survey_area.is_inside_tree():
         return
     
-    if not is_instance_valid(_debug_mesh_instance):
-        _create_debug_mesh_instance()
-
-    var immediate_mesh := _debug_mesh_instance.mesh as ImmediateMesh
-    immediate_mesh.clear_surfaces()
-    immediate_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
+    DebugDraw.clear(character)
 
     var survey_radius := survey_range
     var collision_shape := _survey_area.get_node_or_null(^"CollisionShape3D") as CollisionShape3D
@@ -250,83 +241,37 @@ func _draw_debug_visualization() -> void:
         var center := character.to_local(collision_shape.global_position)
         var scale := collision_shape.global_basis.get_scale()
         survey_radius = sphere.radius * maxf(absf(scale.x), maxf(absf(scale.y), absf(scale.z)))
-        _draw_debug_sphere(immediate_mesh, center, survey_radius)
+        DebugDraw.draw_sphere(character, center, survey_radius, 24, Color.GREEN)
 
-    _draw_debug_survey_angle(immediate_mesh, survey_radius)
+    _draw_debug_survey_angle(survey_radius)
 
     if is_instance_valid(_target) and _target.is_inside_tree():
         var target_position := character.to_local(_target.global_position)
         var origin := Vector3.ZERO
-        _add_debug_line(immediate_mesh, origin, target_position, Color.YELLOW)
+        DebugDraw.draw_line(character, origin, target_position, Color.YELLOW)
 
         var marker_size := 0.15
-        _add_debug_line(
-            immediate_mesh,
+        DebugDraw.draw_line(
+            character,
             target_position - Vector3.RIGHT * marker_size,
             target_position + Vector3.RIGHT * marker_size,
             Color.YELLOW
         )
-        _add_debug_line(
-            immediate_mesh,
+        DebugDraw.draw_line(
+            character,
             target_position - Vector3.FORWARD * marker_size,
             target_position + Vector3.FORWARD * marker_size,
             Color.YELLOW
         )
-        _add_debug_line(
-            immediate_mesh,
+        DebugDraw.draw_line(
+            character,
             target_position - Vector3.UP * marker_size,
             target_position + Vector3.UP * marker_size,
             Color.YELLOW
         )
 
-    immediate_mesh.surface_end()
 
-
-func _create_debug_mesh_instance() -> void:
-    _debug_mesh_instance = MeshInstance3D.new()
-    _debug_mesh_instance.name = "SurveyDebugMesh"
-    _debug_mesh_instance.mesh = ImmediateMesh.new()
-
-    var material := StandardMaterial3D.new()
-    material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-    material.vertex_color_use_as_albedo = true
-    material.no_depth_test = true
-    _debug_mesh_instance.material_override = material
-
-    character.add_child(_debug_mesh_instance)
-
-
-func _draw_debug_sphere(mesh: ImmediateMesh, center: Vector3, radius: float) -> void:
-    var segments := 48
-    for plane in 3:
-        for i in segments:
-            var angle_start := TAU * float(i) / float(segments)
-            var angle_end := TAU * float(i + 1) / float(segments)
-            var point_start: Vector3
-            var point_end: Vector3
-
-            match plane:
-                0:
-                    point_start = center + Vector3(cos(angle_start), 0.0, sin(angle_start)) * radius
-                    point_end = center + Vector3(cos(angle_end), 0.0, sin(angle_end)) * radius
-                1:
-                    point_start = center + Vector3(cos(angle_start), sin(angle_start), 0.0) * radius
-                    point_end = center + Vector3(cos(angle_end), sin(angle_end), 0.0) * radius
-                2:
-                    point_start = center + Vector3(0.0, cos(angle_start), sin(angle_start)) * radius
-                    point_end = center + Vector3(0.0, cos(angle_end), sin(angle_end)) * radius
-
-            _add_debug_line(mesh, point_start, point_end, Color.GREEN)
-
-
-func _add_debug_line(mesh: ImmediateMesh, start: Vector3, end: Vector3, color: Color) -> void:
-    mesh.surface_set_color(color)
-    mesh.surface_add_vertex(start)
-    mesh.surface_add_vertex(end)
-
-
-
-func _draw_debug_survey_angle(mesh: ImmediateMesh, radius: float) -> void:
+func _draw_debug_survey_angle(radius: float) -> void:
     var forward := _get_forward_direction()
     if forward.length_squared() < 0.0001:
         return
@@ -336,17 +281,5 @@ func _draw_debug_survey_angle(mesh: ImmediateMesh, radius: float) -> void:
     var half_angle := deg_to_rad(survey_angle * 0.5)
     var start_angle := center_angle - half_angle
     var end_angle := center_angle + half_angle
-    var segments := 32
-    var previous_point := center + Vector3(cos(start_angle), 0.0, sin(start_angle)) * radius
 
-    _add_debug_line(mesh, character.to_local(center), character.to_local(previous_point), Color.YELLOW)
-
-    for i in range(1, segments + 1):
-        var t := float(i) / float(segments)
-        var angle := lerpf(start_angle, end_angle, t)
-        var point := center + Vector3(cos(angle), 0.0, sin(angle)) * radius
-        _add_debug_line(mesh, character.to_local(previous_point), character.to_local(point), Color.YELLOW)
-        previous_point = point
-
-    var origin := character.to_local(center)
-    _add_debug_line(mesh, origin, character.to_local(previous_point), Color.YELLOW)
+    DebugDraw.draw_arc(character, character.to_local(center), radius, start_angle, end_angle, 12, Color.YELLOW)
