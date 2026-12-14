@@ -34,8 +34,8 @@ func set_character(value: Character) -> void:
         _equipment_component.equipment_changed.connect(_on_equipment_changed)
 
     _refresh_character_info()
-    _refresh_equipment()
-    _refresh_preview()
+    call_deferred("_refresh_equipment")
+    call_deferred("_refresh_preview")
 
 
 func _refresh_character_info() -> void:
@@ -87,6 +87,7 @@ func _on_equipment_changed(_slot: Equipment.Slot, _equipment: Equipment) -> void
 
 func _refresh_preview() -> void:
     for child in preview_world.get_children():
+        preview_world.remove_child(child)
         child.queue_free()
 
     if not character or not character.model:

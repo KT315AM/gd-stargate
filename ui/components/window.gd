@@ -6,6 +6,9 @@ extends CanvasLayer
 @export var window_title: String = "Window"
 
 
+var logger: GameLogger = GameLogger.new("UI")
+
+
 @onready var title_label: Label = %Title
 @onready var content_container: VBoxContainer = %Content
 
