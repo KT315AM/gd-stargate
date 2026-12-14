@@ -19,7 +19,10 @@ var _equipment_component: EquipmentComponent
 
 
 func _ready() -> void:
-    super()
+    if not character:
+        logger.warning("Character was not found.")
+        visible = false
+        return
 
     character_name_label.text = character.info.display_name if character.info else character.name
 

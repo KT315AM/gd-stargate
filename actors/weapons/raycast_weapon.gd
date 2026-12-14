@@ -39,7 +39,7 @@ func _on_attack() -> void:
         return
 
     process_hit(result.collider, DamageInfo.create(stats.damage, stats.damage_type, self, character, result.position, result.normal))
-    DebugDraw.draw_line(get_tree().current_scene, origin, end, Color.RED, 3.0)
+    DebugDraw.draw_line(get_tree().current_scene, origin, result.position, Color.RED, 3.0)
 
 
 func get_exclude_rids() -> Array[RID]:

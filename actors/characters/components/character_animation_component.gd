@@ -140,7 +140,10 @@ func _remap_clips(node: AnimationNode, clip_map: Dictionary[StringName, StringNa
     if node is AnimationNodeAnimation:
         var anim_node := node as AnimationNodeAnimation
         if clip_map.has(anim_node.animation):
-            anim_node.animation = clip_map[anim_node.animation]
+            var clip = clip_map[anim_node.animation]
+            if clip:
+                anim_node.animation = clip
+
     elif node is AnimationNodeBlendTree:
         var blend_tree := node as AnimationNodeBlendTree
         for node_name: StringName in blend_tree.get_node_list():
