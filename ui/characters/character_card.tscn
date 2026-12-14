@@ -1,0 +1,92 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/characters/character_card.gd" id="1_script"]
+
+[node name="CharacterCard" type="VBoxContainer"]
+custom_minimum_size = Vector2(700, 500)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+script = ExtResource("1_script")
+
+[node name="CharacterHeader" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="CharacterName" type="Label" parent="CharacterHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Character"
+
+[node name="CharacterDetails" type="Label" parent="CharacterHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "LEVEL 1    CLASS Unassigned"
+
+[node name="EquipmentLayout" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="PreviewRow" type="HBoxContainer" parent="EquipmentLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="HeadSlotButton" type="Button" parent="EquipmentLayout/PreviewRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 76)
+layout_mode = 2
+size_flags_vertical = 4
+text = "HEAD"
+icon_alignment = 1
+vertical_icon_alignment = 1
+
+[node name="PreviewContainer" type="SubViewportContainer" parent="EquipmentLayout/PreviewRow"]
+custom_minimum_size = Vector2(460, 420)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+mouse_filter = 2
+
+[node name="PreviewViewport" type="SubViewport" parent="EquipmentLayout/PreviewRow/PreviewContainer"]
+size = Vector2i(460, 420)
+render_target_update_mode = 3
+
+[node name="PreviewWorld" type="Node3D" parent="EquipmentLayout/PreviewRow/PreviewContainer/PreviewViewport"]
+unique_name_in_owner = true
+
+[node name="PreviewCamera" type="Camera3D" parent="EquipmentLayout/PreviewRow/PreviewContainer/PreviewViewport/PreviewWorld"]
+current = true
+fov = 35.0
+position = Vector3(0, 1, 3.6)
+
+[node name="PreviewLight" type="DirectionalLight3D" parent="EquipmentLayout/PreviewRow/PreviewContainer/PreviewViewport/PreviewWorld"]
+rotation_degrees = Vector3(-35, -25, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="LeftHandSlotButton" type="Button" parent="EquipmentLayout/PreviewRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 76)
+layout_mode = 2
+size_flags_vertical = 4
+text = "LEFT HAND"
+icon_alignment = 1
+vertical_icon_alignment = 1
+
+[node name="BottomSlots" type="HBoxContainer" parent="EquipmentLayout"]
+layout_mode = 2
+alignment = 1
+
+[node name="RightHandSlotButton" type="Button" parent="EquipmentLayout/BottomSlots"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 64)
+layout_mode = 2
+text = "RIGHT HAND"
+icon_alignment = 1
+vertical_icon_alignment = 1

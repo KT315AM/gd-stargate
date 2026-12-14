@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://ui/components/window.tscn" id="1_window"]
+[ext_resource type="Script" path="res://ui/characters/character_window.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://ui/characters/character_card.tscn" id="3_card"]
+
+[node name="CharacterWindow" instance=ExtResource("1_window")]
+script = ExtResource("2_script")
+window_title = "Character"
+
+[node name="CharacterCard" parent="Panel/Margin/VBox/Content" instance=ExtResource("3_card")]
+unique_name_in_owner = true
+layout_mode = 2
