@@ -32,8 +32,9 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[node name="HUD" type="CanvasLayer" unique_id=1728144391]
+[node name="HUD" type="CanvasLayer" unique_id=1785488834]
 script = ExtResource("1_hud")
+metadata/_custom_type_script = "uid://b52q78k4p5um6"
 
 [node name="UI" type="Control" parent="." unique_id=1736058018]
 layout_mode = 3

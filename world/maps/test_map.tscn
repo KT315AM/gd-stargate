@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b6iywy4pa7oaa"]
 
+[ext_resource type="Script" uid="uid://ddlgkx8covhwx" path="res://scripts/core/world/game_map.gd" id="1_vctyv"]
 [ext_resource type="PackedScene" uid="uid://d26nkce3sf1uy" path="res://world/cameras/top_down_camera.tscn" id="2_e4y4c"]
 [ext_resource type="PackedScene" uid="uid://5r5w8wfwxq7l" path="res://world/blocking/wall.tscn" id="3_e4y4c"]
 [ext_resource type="PackedScene" uid="uid://c5mr8xr1bf3v4" path="res://actors/pickups/health_pickup.tscn" id="3_q42gp"]
@@ -24,7 +25,9 @@ size = Vector3(40, 0.2, 40)
 [sub_resource type="BoxShape3D" id="BoxShape3D_xrl57"]
 size = Vector3(40, 0.2, 40)
 
-[node name="TestMap" type="Node" unique_id=226714272 groups=["game_map"]]
+[node name="TestMap" type="Node" unique_id=1477916156 groups=["game_map"]]
+script = ExtResource("1_vctyv")
+metadata/_custom_type_script = "uid://ddlgkx8covhwx"
 
 [node name="Environment" type="Node" parent="." unique_id=1679598116]
 
@@ -96,7 +99,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.929805, 1, 12.594988)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.929805, 1, 12.594988)
 
 [node name="HUD" parent="." unique_id=446209958 instance=ExtResource("6_hud")]
-player_path = NodePath("../Hiro")
 
 [node name="TopDownCamera" parent="." unique_id=1414056634 node_paths=PackedStringArray("target") instance=ExtResource("2_e4y4c")]
 target = NodePath("../Hiro")

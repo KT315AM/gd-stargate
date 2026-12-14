@@ -1,9 +1,6 @@
 class_name HUD
-extends CanvasLayer
+extends GameInterface
 ## Displays player status and equipped weapon information.
-
-
-@export var player_path: NodePath
 
 
 @onready var character_panel: Control = %CharacterPanel
@@ -17,25 +14,17 @@ extends CanvasLayer
 @onready var ammunition_label: Label = %AmmoLabel
 
 
-var _player: PlayerCharacter
 var _health_component: HealthComponent
 var _equipment_component: EquipmentComponent
 
 
 func _ready() -> void:
-    var player_node: Node = get_node_or_null(player_path) if not player_path.is_empty() else get_tree().get_first_node_in_group("player")
-    _player = player_node as PlayerCharacter
+    super()
 
-    if not _player:
-        push_warning("HUD: PlayerCharacter was not found.")
-        character_panel.hide()
-        weapon_panel.hide()
-        return
+    character_name_label.text = character.info.display_name if character.info else character.name
 
-    character_name_label.text = _player.info.display_name if _player.info else _player.name
-
-    _health_component = _player.health_component
-    _equipment_component = _player.equipment_component
+    _health_component = character.health_component
+    _equipment_component = character.equipment_component
 
     if _health_component:
         _health_component.health_changed.connect(_on_health_changed)

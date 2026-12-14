@@ -3,6 +3,5 @@ extends Character
 ## Base class for all playable characters.
 
 
-func _ready() -> void:
-    super()
+func _init() -> void:
     add_to_group("player")
